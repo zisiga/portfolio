@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zisiga Mukulu - Interactive Story Designer">
+    <meta name="author" content="Zisiga Mukulu">
+
+    <title>Zisiga Mukulu | Designer, Art Director and Coder</title>
+    <link rel="icon" type="image/png" href="./assets/images/flavicon.jpg"/>
+    <!-- Styles -->
+    <link rel="stylesheet" href="./styles.css">
+
+    <style>
+
+      @font-face {
+        font-family: 'Mercure';
+        src: url("mercure-regular.woff") format('woff');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'Mercure';
+        src: url("mercure-italic.woff") format('woff');
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GT-America';
+        src: url("GT-America-Standard-Bold.woff2") format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GT-America';
+        src: url("GT-America-Standard-Medium.woff2") format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GT-America';
+        src: url("GT-America-Standard-Regular.woff2") format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'GT-America';
+        src: url("GT-America-Standard-Light.woff2") format('woff2');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      .opener {
+        gap: var(--space-1xl);
+        align-items: start;
+        margin-bottom: var(--space-2xl);
+      }
+
+      .opener .sidebar__title {
+        grid-column: 1;
+        max-width: 40rem;
+        text-wrap: balance;
+      }
+
+      .opener .sidebar__tagline {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0;
+      }
+
+      .opener .sidebar__nav {
+        grid-column: 2;
+        grid-row: 4;
+      }
+
+      /* Keep single column on tablet and mobile */
+      @media (max-width: 768px) {
+        .opener {
+          grid-template-columns: 1fr;
+          gap: var(--space-lg);
+        }
+
+        .opener .sidebar__nav,
+        .opener .sidebar__tagline,
+        .opener .sidebar__title {
+          grid-column: 1;
+        }
+      }
+
+      /* Gallery-specific styles */
+      .gallery-container {
+        padding: 2vh 2vh 10vh;
+      }
+
+      .gallery-header__kicker {
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-snug);
+        color: var(--color-text);
+        text-transform: uppercase;
+        font-size: var(--font-size-xs);
+        font-weight: 800;
+        letter-spacing: 0.05rem;
+        margin-bottom: var(--space-xxs);
+      }
+
+      .gallery-header {
+        margin-top: var(--space-2xl);
+        margin-bottom: var(--space-2xl);
+      }
+
+      .gallery-header__title {
+        font-weight: 500;
+        line-height: var(--line-height-tight);
+        color: var(--color-text-light);
+        font-family: 'Mercure', serif;
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--space-xxs);
+      }
+
+      .gallery-header__subtitle {
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-normal);
+        color: var(--color-text-lighter);
+        font-weight: 600;
+      }
+
+      .gallery-grid--design .gallery-item__image {
+        aspect-ratio: 4/5;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        gap: 3rem 2rem;
+      }
+
+      .gallery-item {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: opacity var(--transition-speed);
+      }
+
+      .gallery-item:hover {
+        opacity: 0.7;
+      }
+
+      .gallery-item__image {
+        width: 100%;
+        margin-bottom: var(--space-md);
+        overflow: hidden;
+      }
+
+      .gallery-item__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        padding: 1vh;
+      }
+
+      .gallery-item__image video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        padding: 1vh;
+        display: block;
+      }
+
+      .gallery-item__title {
+        font-size: var(--font-size-md);
+        font-weight: 700;
+        line-height: var(--line-height-snug);
+        color: var(--color-text-light);
+      }
+
+      .gallery-item__artist {
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-normal);
+        color: var(--color-text-lighter);
+      }
+
+      /* Spotlight item - takes full width */
+      .gallery-item--spotlight {
+        grid-column: 1 / -1;
+        padding-top: 10vh;
+        padding-bottom: 10vh;
+        text-align: center;
+      }
+
+      .gallery-item--spotlight .gallery-item__image {
+        width: 30%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .gallery-item--spotlight .gallery-item__title {
+        font-size: var(--font-size-2xl);
+        line-height: var(--line-height-snug);
+        margin-top: var(--space-lg);
+      }
+
+      .gallery-item--spotlight .gallery-item__artist {
+        font-size: var(--font-size-base);
+      }
+
+      .gallery-item__role,
+      .gallery-item__type {
+        font-size: var(--font-size-md);
+        line-height: var(--line-height-relaxed);
+        font-weight: 400;
+      }
+
+      .gallery-item__role {
+        color: var(--color-text-lighter);
+      }
+
+      @media (max-width: 768px) {
+        .gallery-grid {
+          grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+          gap: 2.5rem 1.5rem;
+        }
+
+        .gallery-header__title {
+          font-size: var(--font-size-3xl);
+        }
+
+        .gallery-item--spotlight .gallery-item__title {
+          font-size: var(--font-size-xl);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          gap: 2.25rem;
+        }
+
+        .gallery-item--spotlight .gallery-item__image {
+          aspect-ratio: 4/5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <div class="opener">
+          <h1 class="sidebar__title">Zisiga Mukulu<span class="job-title"> — Designer and Art Director</span></h1>
+
+          <div class="sidebar__tagline" id="taglineContent">
+            <p>I'm an interactive story designer based in New York, currently at ProPublica. I create digital experiences that are carefully designed and built for the people who use them.</p>
+
+            <!--         <p>My work lives at the intersection of design, art direction, and storytelling. I find that best stories connect emotionally and make complex topics clear so I try to keeping things simple and true to the narrative.</p> -->
+
+            <p>Before ProPublica, I worked at <a href="https://www.nytimes.com/section/opinion" target="_blank">The New York Times Opinion</a>, the fashion brand <a href="https://www.stinegoya.com" target="_blank">Stine Goya</a> in Denmark, and the <a href="https://www.un.org" target="_blank">United Nations</a>.</p>
+            <div class="spacer" style="height: 2rem;"></div>
+
+            <p> — Find me: <a href="mailto:zisiga0@gmail.com">zisiga0@gmail.com</a>
+            </p>
+            <p> — About me: <a href="https://www.linkedin.com/in/zisiga-mukulu-87b71b67/">LinkedIn </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="spacer" style="height: 2rem;"></div>
+
+        <!-- DESIGN -->
+        <hr class="section-divider">
+
+        <div class="gallery-container">
+          <div class="gallery-header">
+            <p class="gallery-header__kicker">Things that I've</p>
+            <h1 class="gallery-header__title">Designed and Made</h1>
+          </div>
+
+          <div class="gallery-grid">
+
+            <a href="https://projects.propublica.org/why-i-left-the-network/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/propublica/left-network.jpg" alt="">
+              </div>
+              <p class="gallery-item__type">Interactive Story</p>
+              <h3 class="gallery-item__title">Why I Left the Network</h3>
+              <p class="gallery-item__role">Role: Design, Development and Art Direction</p>
+
+            </a>
+
+            <a href="https://projects.propublica.org/stillbirth-memorial/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/propublica/still-born.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <p class="gallery-item__type">Interactive Memorial</p>
+              <h3 class="gallery-item__title">A Memorial for the Children Lost to Stillbirth</h3>
+              <p class="gallery-item__role">Role: Design, Development and Art Direction</p>
+            </a>
+
+            <a href="https://usa.streetsblog.org/2025/10/08/this-newsroom-is-looking-for-its-next-big-tip-on-the-train" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/propublica/tip-truck.webp" alt="">
+              </div>
+              <p class="gallery-item__type">Public Engagement Campaign</p>
+              <h3 class="gallery-item__title">This Newsroom Is Looking for Its Next Big Tip on the Train</h3>
+              <p class="gallery-item__role">Role: Design</p>
+            </a>
+
+            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/propublica/h2a-visa.jpg" alt="">
+              </div>
+              <p class="gallery-item__type">Interactive Story</p>
+              <h3 class="gallery-item__title">The H-2A Visa Trap</h3>
+              <p class="gallery-item__role">Role: Art Direction, Design and Development</p>
+            </a>
+
+            <a href="https://projects.propublica.org/alaska-sex-assault-case-delays-timeline/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/propublica/timeline.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <p class="gallery-item__type">Data Visualization</p>
+              <h3 class="gallery-item__title">Alaska Sex Assault Case Delays Timeline</h3>
+              <p class="gallery-item__role">Role: Design and Development</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/10/06/opinion/colorado-farmer-suicides.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/nyt/photo-story-nyt.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <p class="gallery-item__type">Photo Essay</p>
+              <h3 class="gallery-item__title">Do You Look After Your Neighbors as Close as Your Crop or Herd?</h3>
+              <p class="gallery-item__role">Role: Design and Development</p>
+            </a>
+
+            <a href="https://dndi.org/stories/2022/five-ways-innovation-changing-fight-against-neglected-tropical-diseases/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/dndi/5-ways.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <p class="gallery-item__type">Digital Campaign</p>
+              <h3 class="gallery-item__title">Five Ways Innovation Is Changing the Fight Against Neglected Tropical Diseases</h3>
+              <p class="gallery-item__role">Role: Art Direction, Design and Video Editing</p>
+            </a>
+
+            <a href="https://www.facebook.com/share/p/1DSmdCPRG2/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/stine-goya/stine-goya-sale-2020.gif" alt="">
+              </div>
+              <p class="gallery-item__type">Print and Digital Identity</p>
+              <h3 class="gallery-item__title">Stine Goya Sale Graphic Identity</h3>
+              <p class="gallery-item__role">Role: Brand Identity, Graphic Design</p>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- ART DIRECTION GALLERY -->
+        <hr class="section-divider">
+        <div class="gallery-container">
+          <div class="gallery-header">
+            <p class="gallery-header__kicker">Stories that I've</p>
+            <h1 class="gallery-header__title">Art Directed</h1>
+            <p class="gallery-header__subtitle">The New York Times Opinion Design Fellowship 2022–2023</p>
+          </div>
+
+          <div class="gallery-grid">
+
+            <a href="https://www.nytimes.com/2023/04/22/opinion/jobs-ai-chatgpt.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/19hyman-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">It's Not the End of Work. It's the End of Boring Work.</h3>
+              <p class="gallery-item__artist">Yeyei Gómez</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/04/15/opinion/election-denial-eric-certification.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/15squires-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The Threats to Our Democracy Have Gone Local</h3>
+              <p class="gallery-item__artist">Chris Burnett/Colibri Studios</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/04/12/opinion/addiction-treatment.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/12Sheff-jumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">My Son Was Addicted and Refused Treatment. We Needed More Options.</h3>
+              <p class="gallery-item__artist">Cheyenne Goudswaard</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/04/02/opinion/humanities-liberal-arts-policy-higher-education.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/02devereaux-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Colleges Should Be More Than Just Vocational Schools</h3>
+              <p class="gallery-item__artist">Melanie Lambrick</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/03/16/opinion/medical-exceptions-abortion-tennessee.html" class="gallery-item gallery-item--spotlight" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/nyt/pei.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <h3 class="gallery-item__title">All-or-Nothing Abortion Politics Will Leave Women With Nothing</h3>
+              <p class="gallery-item__artist">PeiHsin Cho</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/07/11/opinion/republicans-abortion-prohibition.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/11kazin-image-new-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Even if Republicans Outlaw Abortion, Americans Will Soon Rebel</h3>
+              <p class="gallery-item__artist">Richard Vergez</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/03/12/opinion/economic-zones-global-economy.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/12slobodian-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">What Really Controls Our Global Economy</h3>
+              <p class="gallery-item__artist">Alex William</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/02/20/opinion/facebook-section-230-supreme-court.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/20angwin-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">It's Time to Tear Up Big Tech's Get-Out-of-Jail-Free Card</h3>
+              <p class="gallery-item__artist">Mark Pernice</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/02/18/opinion/cold-war-china-ukraine.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/18hannah-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Straight Talk on the Country's War Addiction</h3>
+              <p class="gallery-item__artist">Eoin Ryan</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/02/10/opinion/china-politics-language.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/10lin-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">My Chinese Generation Is Losing the Ability to Express Itself</h3>
+              <p class="gallery-item__artist">Xinmei Liu (Elaine)</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/02/09/opinion/relationship-identity-mindset-marriage.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/09leibowitz-superJumbo-v2.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">What I Know About Married Bliss I Learned From My Husband's Twin</h3>
+              <p class="gallery-item__artist">Hoi Chan</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/03/26/opinion/china-finance-banking-evergrande-crisis.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/26chen-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">How China Keeps Putting Off Its 'Lehman Moment'</h3>
+              <p class="gallery-item__artist">Eve Liu</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/01/16/opinion/the-crypto-collapse-magical-thinking-capitalism.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/07desai-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The Crypto Collapse and the End of the Magical Thinking That Infected Capitalism</h3>
+              <p class="gallery-item__artist">Petra Péterffy</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/30/opinion/new-york-harbor-clean-water-act.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/30waldman-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Once an Open Sewer, New York Harbor Now Teems With Life. Thank the Clean Water Act.</h3>
+              <p class="gallery-item__artist">Ana Miminoshvili</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/29/opinion/rikers-island-casino.amp.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/29barsky-image-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Where's the Best Place to Build a Casino in New York City?</h3>
+              <p class="gallery-item__artist">Kyle Ellingson</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/15/opinion/car-ownership-inequality.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/15ross-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Once You See the Truth About Cars, You Can't Unsee It</h3>
+              <p class="gallery-item__artist">Yannick Lowery</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/15/opinion/food-diets-meat-biodiverstiy-cop15.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/15grunwald-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Why Do We Keep Destroying the Homes of The World's Creatures? Dinner</h3>
+              <p class="gallery-item__artist">Highway Michael</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/11/opinion/marijuana-drugs-us-policy.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/11szalavitz-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">It's Not Just About Pot. Our Entire Drug Policy Needs an Overhaul.</h3>
+              <p class="gallery-item__artist">Eion Ryan</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/10/opinion/taylor-swift-live-nation-clyde-lawrence.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/09lawrence-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Taylor Swift's Live Nation Debacle Is Just the Beginning</h3>
+              <p class="gallery-item__artist">Sebastian Cestaro</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/12/05/opinion/supreme-court-elections-vote.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/05rcooper-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">I'm the Governor of North Carolina. This Fringe Claim Before the Supreme Court Would Upend Democracy.</h3>
+              <p class="gallery-item__artist">Kume Pather</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/11/24/opinion/sea-creatures-blue-blob.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/nyt/sea-creatures-blue-blob.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <h3 class="gallery-item__title">Are You Really So Different From the Blue Sea Blob?</h3>
+              <p class="gallery-item__artist">Laurie Rowan</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/11/21/opinion/obesity-cause.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/21Belluz-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Scientists Don't Agree on What Causes Obesity, but They Know What Doesn't</h3>
+              <p class="gallery-item__artist">Hayley Wall</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/11/12/opinion/mental-health-therapy-instagram.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/12burton-image-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The Problem With Letting Therapy-Speak Invade Everything</h3>
+              <p class="gallery-item__artist">Brian Scagnelli</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/11/05/opinion/election-abortion-roe-women.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/06valenti-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">I Write About Post-Roe America Every Day. It's Worse Than You Think.</h3>
+              <p class="gallery-item__artist">Camille Deschiens</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/10/19/opinion/covid-pandemic-failures.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/19emanuel-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">We Advised Biden on the Pandemic. Much Work Remains to Face the Next Crisis.</h3>
+              <p class="gallery-item__artist">George Wylesol</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/10/15/opinion/hispanic-heritage-latinx-studies.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/15davila-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">What My Students Don't Know About Their Own History</h3>
+              <p class="gallery-item__artist">Dominic Bodden</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/10/02/opinion/video-game-addiction.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/nyt/video-games.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <h3 class="gallery-item__title">I Make Video Games. I Won't Let My Daughters Play Them.</h3>
+              <p class="gallery-item__artist">Irene Suosalo</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/09/13/opinion/burnout-quiet-quitting.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/13Vanderkam-image-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">There's a Better Way to Reclaim Your Time Than 'Quiet Quitting'</h3>
+              <p class="gallery-item__artist">Jeffrey Kam</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/09/08/opinion/travel-childhood-homes.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <video src="./images/nyt/travel-childhood-homes.mp4" autoplay loop muted playsinline>
+                  Sorry, your browser doesn't support embedded videos.
+                </video>
+              </div>
+              <h3 class="gallery-item__title">You Can Go Home Again, but It's Complicated</h3>
+              <p class="gallery-item__artist">Marine Buffard</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/09/02/opinion/amazon-health-care.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/02Watson-image-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Not Even Amazon Can Deliver a Fix for America's Broken Health Care</h3>
+              <p class="gallery-item__artist">Sandro Rybak</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2023/03/22/opinion/remote-work-salesforce-meta-working-from-home.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/20rattner-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Is Working From Home Really Working?</h3>
+              <p class="gallery-item__artist">Jill Senft</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/08/31/opinion/abortion-fetal-personhood.html" class="gallery-item gallery-item--spotlight" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/31ziegler-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The Next Step in the Anti-Abortion Playbook Is Becoming Clear</h3>
+              <p class="gallery-item__artist">Lannes Laura</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/08/19/opinion/liberals-constitution.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/19moyn-doerfler-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Why Liberals Need to Radically Change the Rules of Our Politics</h3>
+              <p class="gallery-item__artist">Daniel Zender</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/08/13/opinion/group-chats-social-media.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/13Sung-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The Last Place Left Online for Real Conversation</h3>
+              <p class="gallery-item__artist">Rui Pu</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/08/02/opinion/elite-universities-campus.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/02burns-image-2-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">Elite Universities Are Out of Touch. Blame the Campus.</h3>
+              <p class="gallery-item__artist">Mark Wang</p>
+            </a>
+
+            <a href="https://www.nytimes.com/2022/07/21/opinion/racism-paid-leave-child-care.html" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/nyt/21covert-image-superJumbo.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">There's a Reason We Can't Have Nice Things</h3>
+              <p class="gallery-item__artist">Dakarai Akil</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- ILLUSTRATED SECTION -->
+        <hr class="section-divider">
+        <div class="gallery-container">
+          <div class="gallery-header">
+            <p class="gallery-header__kicker">Stories that I've</p>
+            <h1 class="gallery-header__title">Illustrated</h1>
+          </div>
+          <div class="gallery-grid">
+
+            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" class="gallery-item" target="_blank">
+              <div class="gallery-item__image">
+                <img src="./images/propublica/dadu.webp" alt="">
+              </div>
+              <h3 class="gallery-item__title">The H-2A Visa Trap</h3>
+              <p class="gallery-item__artist">Dadu Shin</p>
+            </a>
+          </div>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./main.js"></script>
+  </body>
+</html>
+
+<!-- 
+  ███████╗██╗███████╗██╗ ██████╗  █████╗ 
+  Built with love by Zisiga 
+  Interactive Story Designer © 2025
+-->
