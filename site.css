@@ -413,6 +413,15 @@ video {
   object-fit: cover;
 }
 
+/* Where a tall or wide picture is cropped to the frame, keep the interesting part */
+.focus-top {
+  object-position: 50% 25%;
+}
+
+.focus-left {
+  object-position: 15% 50%;
+}
+
 .gallery .uncropped {
   object-fit: contain;
 }
