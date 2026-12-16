@@ -476,50 +476,9 @@ video {
 .project-details dl {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
+  margin-top: var(--space-24);
   font-size: var(--font-size-small);
   line-height: 1.25;
-}
-
-/* "More info" opens Role and Credits */
-.project-details details {
-  margin-top: var(--space-24);
-}
-
-.project-details summary {
-  display: flex;
-  justify-content: space-between;
-  padding: var(--space-8) 0;
-  border-top: 1px solid var(--rule-color);
-  border-bottom: 1px solid var(--rule-color);
-  font-size: var(--font-size-small);
-  cursor: pointer;
-  list-style: none;
-}
-
-.project-details summary::-webkit-details-marker {
-  display: none;
-}
-
-.project-details summary::after {
-  content: "+";
-}
-
-.project-details details[open] summary {
-  border-bottom: 0;
-}
-
-.project-details details[open] summary::after {
-  content: "\2212";
-}
-
-.project-details summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.project-details summary:focus-visible {
-  outline: 1px solid var(--text-color);
-  outline-offset: 3px;
 }
 
 /* Role and Credits are rows divided by thin gray rules, label on the left */
@@ -542,9 +501,7 @@ video {
   border-bottom: 1px solid var(--rule-color);
 }
 
-/* Credits in italics; labels stay upright */
 .project-details dd.project-credits {
-  font-style: italic;
   color: var(--muted-text);
 }
 
