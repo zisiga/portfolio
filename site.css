@@ -54,7 +54,7 @@
   --font-size-small: 1.25rem;                  /* 20px */
   --font-size-body: 1.5625rem;                 /* 25px */
   --font-size-title: clamp(1.5rem, 2.2vw, 2.25rem);  /* story headlines, 24 to 36px */
-  --font-size-large: clamp(2.75rem, 5.6vw, 5.5rem);  /* 44 to 88px */
+  --font-size-large: clamp(2.25rem, 4vw, 3.75rem);  /* 36 to 60px */
   --line-height: 1.2;
 
   --font-family: "Mercure", Georgia, serif;
