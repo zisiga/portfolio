@@ -924,3 +924,8 @@ video {
     scroll-behavior: auto;
   }
 }
+
+/* Vaccines gallery: mockups on a colored background are 12:7 */
+.project-gallery--mock .gallery {
+  aspect-ratio: 12 / 7;
+}
