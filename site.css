@@ -194,11 +194,30 @@ video {
   position: sticky;
   top: 0;
   z-index: 3;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--column-gap);
   align-items: center;
   height: var(--top-bar-height);
   background: var(--background);
+}
+
+.top-bar nav {
+  grid-column: 1 / span 4;
+}
+
+/* The time and date line up with the project images below */
+.top-bar-meta {
+  grid-column: 5 / span 5;
+  display: flex;
+  gap: var(--space-32);
+  color: var(--muted-text);
+  white-space: nowrap;
+}
+
+.top-bar ul {
+  grid-column: 10 / -1;
+  justify-self: end;
 }
 
 .top-bar ul {
@@ -459,9 +478,50 @@ video {
 .project-details dl {
   display: grid;
   grid-template-columns: 6rem minmax(0, 1fr);
-  margin-top: var(--space-24);
   font-size: var(--font-size-small);
   line-height: 1.25;
+}
+
+/* "More info" opens Role and Credits */
+.project-details details {
+  margin-top: var(--space-24);
+}
+
+.project-details summary {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--rule-color);
+  border-bottom: 1px solid var(--rule-color);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details summary::after {
+  content: "+";
+}
+
+.project-details details[open] summary {
+  border-bottom: 0;
+}
+
+.project-details details[open] summary::after {
+  content: "\2212";
+}
+
+.project-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.project-details summary:focus-visible {
+  outline: 1px solid var(--text-color);
+  outline-offset: 3px;
 }
 
 /* Role and Credits are rows divided by thin gray rules, label on the left */
@@ -750,6 +810,18 @@ video {
 /* ===== Small screens ===== */
 
 @media (max-width: 1000px) {
+  .top-bar-meta {
+    display: none;
+  }
+
+  .top-bar nav {
+    grid-column: 1 / span 6;
+  }
+
+  .top-bar ul {
+    grid-column: 7 / -1;
+  }
+
   .featured-art {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
