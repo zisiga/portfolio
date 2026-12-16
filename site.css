@@ -434,6 +434,12 @@ video {
   padding-top: var(--space-16);
 }
 
+.project-details a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
 .project-details dl {
   margin-top: var(--space-16);
   padding-left: var(--space-24);
