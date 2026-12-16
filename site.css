@@ -54,8 +54,7 @@
   /* Type */
   --font-size-small: 1.25rem;                  /* 20px */
   --font-size-body: 1.5625rem;                 /* 25px */
-  --font-size-title: clamp(1.5rem, 2.2vw, 2.25rem);  /* story headlines, 24 to 36px */
-  --font-size-large: clamp(2.25rem, 4vw, 3.75rem);  /* 36 to 60px */
+  --font-size-large: clamp(2rem, 3.3vw, 3rem);  /* 32 to 48px */
   --line-height: 1.2;
 
   --font-family: "Mercure", Georgia, serif;
@@ -441,9 +440,8 @@ video {
   z-index: 1;
   align-self: start;
   font: inherit;
-  font-size: var(--font-size-title);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: var(--font-size-small);
+  line-height: 1.25;
   background: var(--background);
   /* Paper behind each stuck title, from the page edge to the end of
      column 4, so the pile never reaches over the images. */
@@ -527,6 +525,7 @@ video {
 /* Role and Credits are rows divided by thin gray rules, label on the left */
 .project-details dt,
 .project-details dd {
+  font-size: var(--font-size-small);
   padding: var(--space-8) 0 var(--space-8);
   border-top: 1px solid var(--rule-color);
 }
@@ -827,15 +826,11 @@ video {
   }
 
   .intro p {
-    grid-column: 1 / -1;
+    grid-column: 1 / span 10;
   }
 }
 
 @media (max-width: 720px) {
-  .intro p {
-    grid-column: 1 / -1;
-  }
-
   .project-grid > * {
     grid-column: 1 / -1;
     grid-row: auto !important;
