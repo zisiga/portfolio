@@ -29,11 +29,11 @@
 
 :root {
   /* Colors */
-  --background: #fffcf8;
+  --background: #ffffff;
   --text-color: #000;
-  --muted-text: #8a847d;         /* credits and captions */
-  --border-color: #e9e4de;
-  --image-background: #f3eee8;
+  --muted-text: #757a80;         /* credits and captions */
+  --border-color: #e3e6e9;
+  --image-background: #f1f3f5;
 
   /* Grid */
   --columns: 12;
@@ -67,19 +67,19 @@
 @property --background {
   syntax: "<color>";
   inherits: true;
-  initial-value: #fffcf8;
+  initial-value: #ffffff;
 }
 
 @property --muted-text {
   syntax: "<color>";
   inherits: true;
-  initial-value: #8a847d;
+  initial-value: #757a80;
 }
 
 @property --border-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: #e9e4de;
+  initial-value: #e3e6e9;
 }
 
 body {
