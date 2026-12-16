@@ -516,19 +516,15 @@ video {
 .project-details dd {
   font-size: var(--font-size-small);
   padding: var(--space-8) 0 var(--space-8);
+}
+
+/* One rule above the block, none between rows */
+.project-details dl > :nth-child(-n + 2) {
   border-top: 1px solid var(--rule-color);
 }
 
 .project-details dt {
   color: var(--muted-text);
-}
-
-.project-details dl > :last-child {
-  border-bottom: 1px solid var(--rule-color);
-}
-
-.project-details dl > dt:nth-last-child(2) {
-  border-bottom: 1px solid var(--rule-color);
 }
 
 .project-details dd.project-credits {
