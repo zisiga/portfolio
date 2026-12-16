@@ -1,10 +1,72 @@
 <!DOCTYPE html>
+<!--
+
+  w
+     h
+        e
+           e
+              e
+                 e
+                    e
+                       e
+                          e
+
+  Oh, hello! Welcome under the hood.
+
+  I'm Zisiga, and this is my portfolio. It's plain HTML, CSS and a little
+  JavaScript, with no framework. Have a look around:
+
+    - Press G to see the 12-column grid everything sits on.
+    - Click About, then open wheee.js to see how the ride works.
+    - The colors, spacing and type sizes are at the top of site.css.
+
+  If you read other people's code for fun, we should talk:
+  zisiga0@gmail.com
+
+  Zisiga
+  New York, 2026
+
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zisiga Mukulu — Interactive Story Designer</title>
-  <meta name="description" content="Zisiga Mukulu is an interactive story designer in New York, currently at ProPublica.">
+
+  <title>Zisiga Mukulu, Interactive Story Designer</title>
+  <meta name="description" content="Zisiga Mukulu designs and builds interactive stories at ProPublica. See her investigations, plus art direction for The New York Times.">
+  <meta name="author" content="Zisiga Mukulu">
+  <meta name="theme-color" content="#fffcf8">
+  <link rel="canonical" href="https://zisiga.com/">
+
+  <!-- How the site looks when someone shares a link to it -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zisiga Mukulu">
+  <meta property="og:title" content="Zisiga Mukulu, Interactive Story Designer">
+  <meta property="og:description" content="I design and build interactive stories at ProPublica, made for the people who read them.">
+  <meta property="og:url" content="https://zisiga.com/">
+  <meta property="og:image" content="https://zisiga.com/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I design and build interactive stories, made for the people who read them.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Who I am, for search engines -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Zisiga Mukulu",
+      "url": "https://zisiga.com/",
+      "jobTitle": "Interactive Story Designer",
+      "worksFor": { "@type": "Organization", "name": "ProPublica" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Mount Holyoke College" },
+        { "@type": "CollegeOrUniversity", "name": "Parsons School of Design" }
+      ],
+      "sameAs": ["https://www.propublica.org/people/zisiga-mukulu"]
+    }
+  </script>
+
   <link rel="icon" href="./images/flavicon.jpg">
   <link rel="stylesheet" href="./site.css">
   <script src="./grid.js" defer></script>
@@ -12,6 +74,7 @@
   <script src="./project-titles.js" defer></script>
   <script src="./about-color.js" defer></script>
   <script src="./wheee.js" defer></script>
+  <script src="./hello.js" defer></script>
 </head>
 <body class="page" id="top">
 
@@ -41,7 +104,7 @@
 
       <div class="project-grid">
         <h3 class="project-title" style="grid-row: 1">
-          <a href="./work/why-i-left-the-network.html">Why I Left the Network</a>&nbsp;<span>(2024)</span>
+          <a href="https://projects.propublica.org/why-i-left-the-network/" target="_blank" rel="noopener">Why I Left the Network</a>&nbsp;<span>(2024)</span>
         </h3>
         <div class="project-details" style="grid-row: 2">
           <p>Interactive story for ProPublica.</p>
@@ -52,10 +115,10 @@
             <dd class="project-credits">Written by Annie Waldman, Maya Miller, Duaa Eldeib and Max Blau. Photographs by Tony Luong. Art direction by Alex Bandoni. Additional design and development by Allen Tan.</dd>
           </dl>
         </div>
-        <a class="project-image" href="./work/why-i-left-the-network.html" style="grid-row: 1 / span 2" tabindex="-1">
+        <a class="project-image" href="https://projects.propublica.org/why-i-left-the-network/" target="_blank" rel="noopener" style="grid-row: 1 / span 2" tabindex="-1">
           <img class="uncropped" src="./images/propublica/left-network-mobile-mockup.png" alt="A story card on a phone: a portrait of psychologist Melissa Todd with her quote" loading="lazy">
         </a>
-        <a class="project-image project-image--right" href="./work/why-i-left-the-network.html" style="grid-row: 1 / span 2" tabindex="-1">
+        <a class="project-image project-image--right" href="https://projects.propublica.org/why-i-left-the-network/" target="_blank" rel="noopener" style="grid-row: 1 / span 2" tabindex="-1">
           <video src="./images/propublica/left-network-desktop-loop.mp4" autoplay loop muted playsinline aria-label="Desktop screen recording: provider cards that the reader flips through"></video>
         </a>
 
@@ -97,7 +160,7 @@
         </a>
 
         <h3 class="project-title" style="grid-row: 7">
-          <a href="./work/stillbirth-memorial.html">A Memorial for the Children Lost to Stillbirth</a>&nbsp;<span>(2024)</span>
+          <a href="https://projects.propublica.org/stillbirth-memorial/" target="_blank" rel="noopener">A Memorial for the Children Lost to Stillbirth</a>&nbsp;<span>(2024)</span>
         </h3>
         <div class="project-details" style="grid-row: 8">
           <p>Interactive memorial for ProPublica.</p>
@@ -108,10 +171,10 @@
             <dd class="project-credits">Written by Adriana Gallardo and Duaa Eldeib. Additional development by Jason Kao. Photo editing by Peter DiCampo.</dd>
           </dl>
         </div>
-        <a class="project-image" href="./work/stillbirth-memorial.html" style="grid-row: 7 / span 2" tabindex="-1">
+        <a class="project-image" href="https://projects.propublica.org/stillbirth-memorial/" target="_blank" rel="noopener" style="grid-row: 7 / span 2" tabindex="-1">
           <img class="uncropped" src="./images/propublica/stillbirth-mobile-mockup.png" alt="The memorial’s opening screen on a phone: the words Still Born over a field of children’s names" loading="lazy">
         </a>
-        <a class="project-image project-image--right" href="./work/stillbirth-memorial.html" style="grid-row: 7 / span 2" tabindex="-1">
+        <a class="project-image project-image--right" href="https://projects.propublica.org/stillbirth-memorial/" target="_blank" rel="noopener" style="grid-row: 7 / span 2" tabindex="-1">
           <img src="./images/propublica/stillbirth-desktop.jpg" alt="A memorial entry on desktop: the child’s name and a quote from the parents beside a family photo" loading="lazy">
         </a>
 
@@ -130,7 +193,7 @@
         </a>
 
         <h3 class="project-title" style="grid-row: 11">
-          <a href="./work/h2a-visa-trap.html">The H-2A Visa Trap</a>&nbsp;<span>(2025)</span>
+          <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" target="_blank" rel="noopener">The H-2A Visa Trap</a>&nbsp;<span>(2025)</span>
         </h3>
         <div class="project-details" style="grid-row: 12">
           <p>Interactive story for ProPublica.</p>
@@ -141,14 +204,14 @@
             <dd class="project-credits">Written by Max Blau and Zaydee Sanchez. Illustrations by Dadu Shin. Art direction by Shoshana Gordon.</dd>
           </dl>
         </div>
-        <a class="project-image" href="./work/h2a-visa-trap.html" style="grid-row: 11 / span 2" tabindex="-1">
+        <a class="project-image" href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" target="_blank" rel="noopener" style="grid-row: 11 / span 2" tabindex="-1">
           <img class="uncropped" src="./images/propublica/h2a-reunion-4x3.jpg" alt="Chapter opener: a mother and two sons beside their long shadow, titled The Reunion" loading="lazy">
         </a>
         <div class="project-gallery project-gallery--right" style="grid-row: 11 / span 2">
           <div class="gallery" tabindex="0" role="group" aria-label="Images from The H-2A Visa Trap">
-            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img src="./images/propublica/h2a-deal-4x3.jpg" alt="Chapter opener: two men shaking hands, their legs turning into thorny roots, titled The Deal With the Farmer" loading="lazy"></a>
-            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img src="./images/propublica/h2a-visa.jpg" alt="Illustration: a woman’s profile filled with sky above a farm field where a worker stands" loading="lazy"></a>
-            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img class="uncropped" src="./images/propublica/h2a-screen-threats.jpg" alt="Chapter opener on a phone: a long shadow over workers in a field, titled The Threats" loading="lazy"></a>
+            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/h2a-deal-4x3.jpg" alt="Chapter opener: two men shaking hands, their legs turning into thorny roots, titled The Deal With the Farmer" loading="lazy"></a>
+            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/h2a-visa.jpg" alt="Illustration: a woman’s profile filled with sky above a farm field where a worker stands" loading="lazy"></a>
+            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" target="_blank" rel="noopener" tabindex="-1"><img class="uncropped" src="./images/propublica/h2a-screen-threats.jpg" alt="Chapter opener on a phone: a long shadow over workers in a field, titled The Threats" loading="lazy"></a>
           </div>
         </div>
 
