@@ -2,7 +2,7 @@
   Zisiga Mukulu, portfolio, 2026
 
   The layout is a 12-column grid. Press G on any page to see it.
-  Spacing goes up in steps of 8px. All text is set in Mercure.
+  Spacing goes up in steps of 8px. All text is set in Mercure. Body text is 25px, labels 20px.
 */
 
 
@@ -51,14 +51,14 @@
   --project-gap: clamp(13rem, 7rem + 10.5vw, 20rem);  /* space under every project */
 
   /* Type */
-  --font-size-small: 1rem;                     /* 16px */
-  --font-size-body: 1.25rem;                   /* 20px */
-  --font-size-large: clamp(2rem, 3.3vw, 3rem);  /* 32 to 48px */
+  --font-size-small: 1.25rem;                  /* 20px */
+  --font-size-body: 1.5625rem;                 /* 25px */
+  --font-size-large: clamp(2.25rem, 4vw, 3.75rem);  /* 36 to 60px */
   --line-height: 1.2;
 
   --font-family: "Mercure", Georgia, serif;
   color-scheme: dark;
-  --top-bar-height: 2.5rem;
+  --top-bar-height: 3rem;
 }
 
 
@@ -119,6 +119,7 @@ body {
   font-family: var(--font-family);
   font-size: var(--font-size-body);
   font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: var(--line-height);
 }
 
