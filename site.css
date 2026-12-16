@@ -205,15 +205,6 @@ video {
   grid-column: 1 / span 4;
 }
 
-/* The time and date line up with the project images below */
-.top-bar-meta {
-  grid-column: 5 / span 5;
-  display: flex;
-  gap: var(--space-32);
-  color: var(--muted-text);
-  white-space: nowrap;
-}
-
 .top-bar ul {
   grid-column: 10 / -1;
   justify-self: end;
@@ -766,10 +757,6 @@ video {
 /* ===== Small screens ===== */
 
 @media (max-width: 1000px) {
-  .top-bar-meta {
-    display: none;
-  }
-
   .top-bar nav {
     grid-column: 1 / span 6;
   }
