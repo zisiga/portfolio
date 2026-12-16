@@ -1,716 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Zisiga Mukulu - Interactive Story Designer">
-    <meta name="author" content="Zisiga Mukulu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zisiga Mukulu — Interactive Story Designer</title>
+  <meta name="description" content="Zisiga Mukulu is an interactive story designer in New York, currently at ProPublica.">
+  <link rel="icon" href="./images/flavicon.jpg">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./grid.js" defer></script>
+  <script src="./gallery.js" defer></script>
+  <script src="./project-titles.js" defer></script>
+  <script src="./about-color.js" defer></script>
+  <script src="./wheee.js" defer></script>
+</head>
+<body class="page" id="top">
 
-    <title>Zisiga Mukulu | Designer, Art Director and Coder</title>
-    <link rel="icon" type="image/png" href="./assets/images/flavicon.jpg"/>
-    <!-- Styles -->
-    <link rel="stylesheet" href="./styles.css">
+  <header class="top-bar">
+    <nav>
+      <a href="./index.html">Zisiga Mukulu</a>
+    </nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <!-- Resume: add resume.pdf to the main folder, then uncomment
+      <li><a href="./resume.pdf" target="_blank" rel="noopener">Resume</a></li> -->
+      <li><a href="mailto:zisiga0@gmail.com">Email</a></li>
+    </ul>
+  </header>
 
-    <style>
+  <main>
 
-      @font-face {
-        font-family: 'Mercure';
-        src: url("mercure-regular.woff") format('woff');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-      }
+    <section class="intro">
+      <p><span class="intro-line">I design and build interactive stories at <a href="https://www.propublica.org" target="_blank" rel="noopener">ProPublica</a>,</span> <span class="intro-line">made for the people who read them.</span></p>
+      <p><span class="intro-line">Before that, I designed things at The New York Times,</span> <span class="intro-line">Stine Goya and the United Nations.</span></p>
+    </section>
 
-      @font-face {
-        font-family: 'Mercure';
-        src: url("mercure-italic.woff") format('woff');
-        font-weight: 400;
-        font-style: italic;
-        font-display: swap;
-      }
+    <section id="projects">
+      <header class="section-heading two-columns">
+        <h2>Designed and made</h2>
+      </header>
 
-      @font-face {
-        font-family: 'GT-America';
-        src: url("GT-America-Standard-Bold.woff2") format('woff2');
-        font-weight: 800;
-        font-style: normal;
-        font-display: swap;
-      }
+      <div class="project-grid">
+        <h3 class="project-title" style="grid-row: 1">
+          <a href="./work/why-i-left-the-network.html">Why I Left the Network</a>&nbsp;<span>(2024)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 2">
+          <p>Interactive story for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design, development and art direction</dd>
+            <dt class="project-credits">Credits</dt>
+            <dd class="project-credits">Written by Annie Waldman, Maya Miller, Duaa Eldeib and Max Blau. Photographs by Tony Luong. Art direction by Alex Bandoni. Additional design and development by Allen Tan.</dd>
+          </dl>
+        </div>
+        <a class="project-image" href="./work/why-i-left-the-network.html" style="grid-row: 1 / span 2" tabindex="-1">
+          <img class="uncropped" src="./images/propublica/left-network-mobile-mockup.png" alt="A story card on a phone: a portrait of psychologist Melissa Todd with her quote" loading="lazy">
+        </a>
+        <a class="project-image project-image--right" href="./work/why-i-left-the-network.html" style="grid-row: 1 / span 2" tabindex="-1">
+          <video src="./images/propublica/left-network-desktop-loop.mp4" autoplay loop muted playsinline aria-label="Desktop screen recording: provider cards that the reader flips through"></video>
+        </a>
 
-      @font-face {
-        font-family: 'GT-America';
-        src: url("GT-America-Standard-Medium.woff2") format('woff2');
-        font-weight: 600;
-        font-style: normal;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'GT-America';
-        src: url("GT-America-Standard-Regular.woff2") format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-      }
-
-      @font-face {
-        font-family: 'GT-America';
-        src: url("GT-America-Standard-Light.woff2") format('woff2');
-        font-weight: 300;
-        font-style: normal;
-        font-display: swap;
-      }
-
-      .opener {
-        gap: var(--space-1xl);
-        align-items: start;
-        margin-bottom: var(--space-2xl);
-      }
-
-      .opener .sidebar__title {
-        grid-column: 1;
-        max-width: 40rem;
-        text-wrap: balance;
-      }
-
-      .opener .sidebar__tagline {
-        grid-column: 2;
-        grid-row: 3;
-        margin-top: 0;
-      }
-
-      .opener .sidebar__nav {
-        grid-column: 2;
-        grid-row: 4;
-      }
-
-      /* Keep single column on tablet and mobile */
-      @media (max-width: 768px) {
-        .opener {
-          grid-template-columns: 1fr;
-          gap: var(--space-lg);
-        }
-
-        .opener .sidebar__nav,
-        .opener .sidebar__tagline,
-        .opener .sidebar__title {
-          grid-column: 1;
-        }
-      }
-
-      /* Gallery-specific styles */
-      .gallery-container {
-        padding: 2vh 2vh 10vh;
-      }
-
-      .gallery-header__kicker {
-        font-size: var(--font-size-base);
-        line-height: var(--line-height-snug);
-        color: var(--color-text);
-        text-transform: uppercase;
-        font-size: var(--font-size-xs);
-        font-weight: 800;
-        letter-spacing: 0.05rem;
-        margin-bottom: var(--space-xxs);
-      }
-
-      .gallery-header {
-        margin-top: var(--space-2xl);
-        margin-bottom: var(--space-2xl);
-      }
-
-      .gallery-header__title {
-        font-weight: 500;
-        line-height: var(--line-height-tight);
-        color: var(--color-text-light);
-        font-family: 'Mercure', serif;
-        font-size: var(--font-size-3xl);
-        margin-bottom: var(--space-xxs);
-      }
-
-      .gallery-header__subtitle {
-        font-size: var(--font-size-base);
-        line-height: var(--line-height-normal);
-        color: var(--color-text-lighter);
-        font-weight: 600;
-      }
-
-      .gallery-grid--design .gallery-item__image {
-        aspect-ratio: 4/5;
-      }
-
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-        gap: 3rem 2rem;
-      }
-
-      .gallery-item {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-        transition: opacity var(--transition-speed);
-      }
-
-      .gallery-item:hover {
-        opacity: 0.7;
-      }
-
-      .gallery-item__image {
-        width: 100%;
-        margin-bottom: var(--space-md);
-        overflow: hidden;
-      }
-
-      .gallery-item__image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        padding: 1vh;
-      }
-
-      .gallery-item__image video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        padding: 1vh;
-        display: block;
-      }
-
-      .gallery-item__title {
-        font-size: var(--font-size-md);
-        font-weight: 700;
-        line-height: var(--line-height-snug);
-        color: var(--color-text-light);
-      }
-
-      .gallery-item__artist {
-        font-size: var(--font-size-base);
-        line-height: var(--line-height-normal);
-        color: var(--color-text-lighter);
-      }
-
-      /* Spotlight item - takes full width */
-      .gallery-item--spotlight {
-        grid-column: 1 / -1;
-        padding-top: 10vh;
-        padding-bottom: 10vh;
-        text-align: center;
-      }
-
-      .gallery-item--spotlight .gallery-item__image {
-        width: 30%;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .gallery-item--spotlight .gallery-item__title {
-        font-size: var(--font-size-2xl);
-        line-height: var(--line-height-snug);
-        margin-top: var(--space-lg);
-      }
-
-      .gallery-item--spotlight .gallery-item__artist {
-        font-size: var(--font-size-base);
-      }
-
-      .gallery-item__role,
-      .gallery-item__type {
-        font-size: var(--font-size-md);
-        line-height: var(--line-height-relaxed);
-        font-weight: 400;
-      }
-
-      .gallery-item__role {
-        color: var(--color-text-lighter);
-      }
-
-      @media (max-width: 768px) {
-        .gallery-grid {
-          grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
-          gap: 2.5rem 1.5rem;
-        }
-
-        .gallery-header__title {
-          font-size: var(--font-size-3xl);
-        }
-
-        .gallery-item--spotlight .gallery-item__title {
-          font-size: var(--font-size-xl);
-        }
-      }
-
-      @media (max-width: 480px) {
-        .gallery-grid {
-          grid-template-columns: 1fr;
-          gap: 2.25rem;
-        }
-
-        .gallery-item--spotlight .gallery-item__image {
-          aspect-ratio: 4/5;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-
-      <!-- Main Content -->
-      <main class="main-content">
-
-        <div class="opener">
-          <h1 class="sidebar__title">Zisiga Mukulu<span class="job-title"> — Designer and Art Director</span></h1>
-
-          <div class="sidebar__tagline" id="taglineContent">
-            <p>I'm an interactive story designer based in New York, currently at ProPublica. I create digital experiences that are carefully designed and built for the people who use them.</p>
-
-            <!--         <p>My work lives at the intersection of design, art direction, and storytelling. I find that best stories connect emotionally and make complex topics clear so I try to keeping things simple and true to the narrative.</p> -->
-
-            <p>Before ProPublica, I worked at <a href="https://www.nytimes.com/section/opinion" target="_blank">The New York Times Opinion</a>, the fashion brand <a href="https://www.stinegoya.com" target="_blank">Stine Goya</a> in Denmark, and the <a href="https://www.un.org" target="_blank">United Nations</a>.</p>
-            <div class="spacer" style="height: 2rem;"></div>
-
-            <p> — Find me: <a href="mailto:zisiga0@gmail.com">zisiga0@gmail.com</a>
-            </p>
-            <p> — About me: <a href="https://www.linkedin.com/in/zisiga-mukulu-87b71b67/">LinkedIn </a>
-            </p>
+        <h3 class="project-title" style="grid-row: 3">
+          <a href="https://projects.propublica.org/childhood-vaccines-deaths-modeling/" target="_blank" rel="noopener">The Horrors That Could Lie Ahead if Vaccines Vanish</a>&nbsp;<span>(2026)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 4">
+          <p>Interactive story for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design</dd>
+            <dt class="project-credits">Credits</dt>
+            <dd class="project-credits">Written by Lucas Waldron and Patricia Callahan. Illustrations by Daniel Zender.</dd>
+          </dl>
+        </div>
+        <div class="project-gallery project-gallery--wide" style="grid-row: 3 / span 2">
+          <div class="gallery" tabindex="0" role="group" aria-label="Images from The Horrors That Could Lie Ahead if Vaccines Vanish">
+            <a href="https://projects.propublica.org/childhood-vaccines-deaths-modeling/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/vaccines-opener.jpg" alt="The story’s opening screen: glowing, heat-map figures of people standing together under the headline" loading="lazy"></a>
+            <a href="https://projects.propublica.org/childhood-vaccines-deaths-modeling/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/vaccines-polio.jpg" alt="Polio section: a few bright children in a vast gray crowd, with a card citing 23,000 people" loading="lazy"></a>
+            <a href="https://projects.propublica.org/childhood-vaccines-deaths-modeling/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/vaccines-measles.jpg" alt="Measles section: a mass of orange dots spreading across the screen" loading="lazy"></a>
+            <a href="https://projects.propublica.org/childhood-vaccines-deaths-modeling/" target="_blank" rel="noopener" tabindex="-1"><img src="./images/propublica/vaccines-rubella.jpg" alt="Rubella section: a line chart climbing to 41,000 babies within 25 years" loading="lazy"></a>
           </div>
         </div>
 
-        <div class="spacer" style="height: 2rem;"></div>
+        <h3 class="project-title" style="grid-row: 5">
+          <a href="https://projects.propublica.org/private-school-requirements-quiz/" target="_blank" rel="noopener">It’s Easy to Start a Private School. Find&nbsp;Out&nbsp;Where You Can Open Yours.</a>&nbsp;<span>(2026)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 6">
+          <p>Interactive quiz for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design and development</dd>
+            <dt class="project-credits">Credits</dt>
+            <dd class="project-credits">Written with Jennifer Smith Richards, Jodi S. Cohen and Jennifer Berry Hawes. Illustrations by Millie von Platen.</dd>
+          </dl>
+        </div>
+        <a class="project-image project-image--wide project-image--outlined" href="https://projects.propublica.org/private-school-requirements-quiz/" target="_blank" rel="noopener" style="grid-row: 5 / span 2" tabindex="-1">
+          <img src="./images/propublica/school-quiz.jpg" alt="The quiz’s halfway screen: an illustrated student reads a map beside a card that says Halfway there! You could still open in 19 states." loading="lazy">
+        </a>
 
-        <!-- DESIGN -->
-        <hr class="section-divider">
+        <h3 class="project-title" style="grid-row: 7">
+          <a href="./work/stillbirth-memorial.html">A Memorial for the Children Lost to Stillbirth</a>&nbsp;<span>(2024)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 8">
+          <p>Interactive memorial for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design, development and art direction</dd>
+            <dt class="project-credits">Credits</dt>
+            <dd class="project-credits">Written by Adriana Gallardo and Duaa Eldeib. Additional development by Jason Kao. Photo editing by Peter DiCampo.</dd>
+          </dl>
+        </div>
+        <a class="project-image" href="./work/stillbirth-memorial.html" style="grid-row: 7 / span 2" tabindex="-1">
+          <img class="uncropped" src="./images/propublica/stillbirth-mobile-mockup.png" alt="The memorial’s opening screen on a phone: the words Still Born over a field of children’s names" loading="lazy">
+        </a>
+        <a class="project-image project-image--right" href="./work/stillbirth-memorial.html" style="grid-row: 7 / span 2" tabindex="-1">
+          <img src="./images/propublica/stillbirth-desktop.jpg" alt="A memorial entry on desktop: the child’s name and a quote from the parents beside a family photo" loading="lazy">
+        </a>
 
-        <div class="gallery-container">
-          <div class="gallery-header">
-            <p class="gallery-header__kicker">Things that I've</p>
-            <h1 class="gallery-header__title">Designed and Made</h1>
-          </div>
+        <h3 class="project-title" style="grid-row: 9">
+          <a href="https://usa.streetsblog.org/2025/10/08/this-newsroom-is-looking-for-its-next-big-tip-on-the-train" target="_blank" rel="noopener">This Newsroom Is Looking for Its Next Big Tip on the Train</a>&nbsp;<span>(2025)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 10">
+          <p>Public engagement campaign for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design</dd>
+          </dl>
+        </div>
+        <a class="project-image" href="https://usa.streetsblog.org/2025/10/08/this-newsroom-is-looking-for-its-next-big-tip-on-the-train" target="_blank" rel="noopener" style="grid-row: 9 / span 2" tabindex="-1">
+          <img src="./images/propublica/tip-truck.webp" alt="" loading="lazy">
+        </a>
 
-          <div class="gallery-grid">
-
-            <a href="https://projects.propublica.org/why-i-left-the-network/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/propublica/left-network.jpg" alt="">
-              </div>
-              <p class="gallery-item__type">Interactive Story</p>
-              <h3 class="gallery-item__title">Why I Left the Network</h3>
-              <p class="gallery-item__role">Role: Design, Development and Art Direction</p>
-
-            </a>
-
-            <a href="https://projects.propublica.org/stillbirth-memorial/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/propublica/still-born.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <p class="gallery-item__type">Interactive Memorial</p>
-              <h3 class="gallery-item__title">A Memorial for the Children Lost to Stillbirth</h3>
-              <p class="gallery-item__role">Role: Design, Development and Art Direction</p>
-            </a>
-
-            <a href="https://usa.streetsblog.org/2025/10/08/this-newsroom-is-looking-for-its-next-big-tip-on-the-train" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/propublica/tip-truck.webp" alt="">
-              </div>
-              <p class="gallery-item__type">Public Engagement Campaign</p>
-              <h3 class="gallery-item__title">This Newsroom Is Looking for Its Next Big Tip on the Train</h3>
-              <p class="gallery-item__role">Role: Design</p>
-            </a>
-
-            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/propublica/h2a-visa.jpg" alt="">
-              </div>
-              <p class="gallery-item__type">Interactive Story</p>
-              <h3 class="gallery-item__title">The H-2A Visa Trap</h3>
-              <p class="gallery-item__role">Role: Art Direction, Design and Development</p>
-            </a>
-
-            <a href="https://projects.propublica.org/alaska-sex-assault-case-delays-timeline/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/propublica/timeline.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <p class="gallery-item__type">Data Visualization</p>
-              <h3 class="gallery-item__title">Alaska Sex Assault Case Delays Timeline</h3>
-              <p class="gallery-item__role">Role: Design and Development</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/10/06/opinion/colorado-farmer-suicides.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/nyt/photo-story-nyt.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <p class="gallery-item__type">Photo Essay</p>
-              <h3 class="gallery-item__title">Do You Look After Your Neighbors as Close as Your Crop or Herd?</h3>
-              <p class="gallery-item__role">Role: Design and Development</p>
-            </a>
-
-            <a href="https://dndi.org/stories/2022/five-ways-innovation-changing-fight-against-neglected-tropical-diseases/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/dndi/5-ways.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <p class="gallery-item__type">Digital Campaign</p>
-              <h3 class="gallery-item__title">Five Ways Innovation Is Changing the Fight Against Neglected Tropical Diseases</h3>
-              <p class="gallery-item__role">Role: Art Direction, Design and Video Editing</p>
-            </a>
-
-            <a href="https://www.facebook.com/share/p/1DSmdCPRG2/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/stine-goya/stine-goya-sale-2020.gif" alt="">
-              </div>
-              <p class="gallery-item__type">Print and Digital Identity</p>
-              <h3 class="gallery-item__title">Stine Goya Sale Graphic Identity</h3>
-              <p class="gallery-item__role">Role: Brand Identity, Graphic Design</p>
-            </a>
-
+        <h3 class="project-title" style="grid-row: 11">
+          <a href="./work/h2a-visa-trap.html">The H-2A Visa Trap</a>&nbsp;<span>(2025)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 12">
+          <p>Interactive story for ProPublica.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Art direction, design and development</dd>
+            <dt class="project-credits">Credits</dt>
+            <dd class="project-credits">Written by Max Blau and Zaydee Sanchez. Illustrations by Dadu Shin. Art direction by Shoshana Gordon.</dd>
+          </dl>
+        </div>
+        <a class="project-image" href="./work/h2a-visa-trap.html" style="grid-row: 11 / span 2" tabindex="-1">
+          <img class="uncropped" src="./images/propublica/h2a-reunion-4x3.jpg" alt="Chapter opener: a mother and two sons beside their long shadow, titled The Reunion" loading="lazy">
+        </a>
+        <div class="project-gallery project-gallery--right" style="grid-row: 11 / span 2">
+          <div class="gallery" tabindex="0" role="group" aria-label="Images from The H-2A Visa Trap">
+            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img src="./images/propublica/h2a-deal-4x3.jpg" alt="Chapter opener: two men shaking hands, their legs turning into thorny roots, titled The Deal With the Farmer" loading="lazy"></a>
+            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img src="./images/propublica/h2a-visa.jpg" alt="Illustration: a woman’s profile filled with sky above a farm field where a worker stands" loading="lazy"></a>
+            <a href="./work/h2a-visa-trap.html" tabindex="-1"><img class="uncropped" src="./images/propublica/h2a-screen-threats.jpg" alt="Chapter opener on a phone: a long shadow over workers in a field, titled The Threats" loading="lazy"></a>
           </div>
         </div>
 
-        <!-- ART DIRECTION GALLERY -->
-        <hr class="section-divider">
-        <div class="gallery-container">
-          <div class="gallery-header">
-            <p class="gallery-header__kicker">Stories that I've</p>
-            <h1 class="gallery-header__title">Art Directed</h1>
-            <p class="gallery-header__subtitle">The New York Times Opinion Design Fellowship 2022–2023</p>
-          </div>
-
-          <div class="gallery-grid">
-
-            <a href="https://www.nytimes.com/2023/04/22/opinion/jobs-ai-chatgpt.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/19hyman-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">It's Not the End of Work. It's the End of Boring Work.</h3>
-              <p class="gallery-item__artist">Yeyei Gómez</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/04/15/opinion/election-denial-eric-certification.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/15squires-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The Threats to Our Democracy Have Gone Local</h3>
-              <p class="gallery-item__artist">Chris Burnett/Colibri Studios</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/04/12/opinion/addiction-treatment.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/12Sheff-jumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">My Son Was Addicted and Refused Treatment. We Needed More Options.</h3>
-              <p class="gallery-item__artist">Cheyenne Goudswaard</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/04/02/opinion/humanities-liberal-arts-policy-higher-education.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/02devereaux-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Colleges Should Be More Than Just Vocational Schools</h3>
-              <p class="gallery-item__artist">Melanie Lambrick</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/03/16/opinion/medical-exceptions-abortion-tennessee.html" class="gallery-item gallery-item--spotlight" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/nyt/pei.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <h3 class="gallery-item__title">All-or-Nothing Abortion Politics Will Leave Women With Nothing</h3>
-              <p class="gallery-item__artist">PeiHsin Cho</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/07/11/opinion/republicans-abortion-prohibition.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/11kazin-image-new-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Even if Republicans Outlaw Abortion, Americans Will Soon Rebel</h3>
-              <p class="gallery-item__artist">Richard Vergez</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/03/12/opinion/economic-zones-global-economy.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/12slobodian-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">What Really Controls Our Global Economy</h3>
-              <p class="gallery-item__artist">Alex William</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/02/20/opinion/facebook-section-230-supreme-court.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/20angwin-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">It's Time to Tear Up Big Tech's Get-Out-of-Jail-Free Card</h3>
-              <p class="gallery-item__artist">Mark Pernice</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/02/18/opinion/cold-war-china-ukraine.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/18hannah-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Straight Talk on the Country's War Addiction</h3>
-              <p class="gallery-item__artist">Eoin Ryan</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/02/10/opinion/china-politics-language.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/10lin-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">My Chinese Generation Is Losing the Ability to Express Itself</h3>
-              <p class="gallery-item__artist">Xinmei Liu (Elaine)</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/02/09/opinion/relationship-identity-mindset-marriage.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/09leibowitz-superJumbo-v2.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">What I Know About Married Bliss I Learned From My Husband's Twin</h3>
-              <p class="gallery-item__artist">Hoi Chan</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/03/26/opinion/china-finance-banking-evergrande-crisis.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/26chen-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">How China Keeps Putting Off Its 'Lehman Moment'</h3>
-              <p class="gallery-item__artist">Eve Liu</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/01/16/opinion/the-crypto-collapse-magical-thinking-capitalism.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/07desai-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The Crypto Collapse and the End of the Magical Thinking That Infected Capitalism</h3>
-              <p class="gallery-item__artist">Petra Péterffy</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/30/opinion/new-york-harbor-clean-water-act.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/30waldman-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Once an Open Sewer, New York Harbor Now Teems With Life. Thank the Clean Water Act.</h3>
-              <p class="gallery-item__artist">Ana Miminoshvili</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/29/opinion/rikers-island-casino.amp.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/29barsky-image-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Where's the Best Place to Build a Casino in New York City?</h3>
-              <p class="gallery-item__artist">Kyle Ellingson</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/15/opinion/car-ownership-inequality.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/15ross-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Once You See the Truth About Cars, You Can't Unsee It</h3>
-              <p class="gallery-item__artist">Yannick Lowery</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/15/opinion/food-diets-meat-biodiverstiy-cop15.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/15grunwald-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Why Do We Keep Destroying the Homes of The World's Creatures? Dinner</h3>
-              <p class="gallery-item__artist">Highway Michael</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/11/opinion/marijuana-drugs-us-policy.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/11szalavitz-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">It's Not Just About Pot. Our Entire Drug Policy Needs an Overhaul.</h3>
-              <p class="gallery-item__artist">Eion Ryan</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/10/opinion/taylor-swift-live-nation-clyde-lawrence.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/09lawrence-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Taylor Swift's Live Nation Debacle Is Just the Beginning</h3>
-              <p class="gallery-item__artist">Sebastian Cestaro</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/12/05/opinion/supreme-court-elections-vote.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/05rcooper-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">I'm the Governor of North Carolina. This Fringe Claim Before the Supreme Court Would Upend Democracy.</h3>
-              <p class="gallery-item__artist">Kume Pather</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/11/24/opinion/sea-creatures-blue-blob.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/nyt/sea-creatures-blue-blob.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <h3 class="gallery-item__title">Are You Really So Different From the Blue Sea Blob?</h3>
-              <p class="gallery-item__artist">Laurie Rowan</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/11/21/opinion/obesity-cause.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/21Belluz-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Scientists Don't Agree on What Causes Obesity, but They Know What Doesn't</h3>
-              <p class="gallery-item__artist">Hayley Wall</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/11/12/opinion/mental-health-therapy-instagram.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/12burton-image-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The Problem With Letting Therapy-Speak Invade Everything</h3>
-              <p class="gallery-item__artist">Brian Scagnelli</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/11/05/opinion/election-abortion-roe-women.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/06valenti-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">I Write About Post-Roe America Every Day. It's Worse Than You Think.</h3>
-              <p class="gallery-item__artist">Camille Deschiens</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/10/19/opinion/covid-pandemic-failures.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/19emanuel-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">We Advised Biden on the Pandemic. Much Work Remains to Face the Next Crisis.</h3>
-              <p class="gallery-item__artist">George Wylesol</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/10/15/opinion/hispanic-heritage-latinx-studies.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/15davila-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">What My Students Don't Know About Their Own History</h3>
-              <p class="gallery-item__artist">Dominic Bodden</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/10/02/opinion/video-game-addiction.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/nyt/video-games.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <h3 class="gallery-item__title">I Make Video Games. I Won't Let My Daughters Play Them.</h3>
-              <p class="gallery-item__artist">Irene Suosalo</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/09/13/opinion/burnout-quiet-quitting.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/13Vanderkam-image-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">There's a Better Way to Reclaim Your Time Than 'Quiet Quitting'</h3>
-              <p class="gallery-item__artist">Jeffrey Kam</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/09/08/opinion/travel-childhood-homes.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <video src="./images/nyt/travel-childhood-homes.mp4" autoplay loop muted playsinline>
-                  Sorry, your browser doesn't support embedded videos.
-                </video>
-              </div>
-              <h3 class="gallery-item__title">You Can Go Home Again, but It's Complicated</h3>
-              <p class="gallery-item__artist">Marine Buffard</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/09/02/opinion/amazon-health-care.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/02Watson-image-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Not Even Amazon Can Deliver a Fix for America's Broken Health Care</h3>
-              <p class="gallery-item__artist">Sandro Rybak</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2023/03/22/opinion/remote-work-salesforce-meta-working-from-home.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/20rattner-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Is Working From Home Really Working?</h3>
-              <p class="gallery-item__artist">Jill Senft</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/08/31/opinion/abortion-fetal-personhood.html" class="gallery-item gallery-item--spotlight" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/31ziegler-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The Next Step in the Anti-Abortion Playbook Is Becoming Clear</h3>
-              <p class="gallery-item__artist">Lannes Laura</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/08/19/opinion/liberals-constitution.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/19moyn-doerfler-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Why Liberals Need to Radically Change the Rules of Our Politics</h3>
-              <p class="gallery-item__artist">Daniel Zender</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/08/13/opinion/group-chats-social-media.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/13Sung-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The Last Place Left Online for Real Conversation</h3>
-              <p class="gallery-item__artist">Rui Pu</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/08/02/opinion/elite-universities-campus.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/02burns-image-2-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">Elite Universities Are Out of Touch. Blame the Campus.</h3>
-              <p class="gallery-item__artist">Mark Wang</p>
-            </a>
-
-            <a href="https://www.nytimes.com/2022/07/21/opinion/racism-paid-leave-child-care.html" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/nyt/21covert-image-superJumbo.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">There's a Reason We Can't Have Nice Things</h3>
-              <p class="gallery-item__artist">Dakarai Akil</p>
-            </a>
-          </div>
+        <h3 class="project-title" style="grid-row: 13">
+          <a href="https://www.nytimes.com/2022/10/06/opinion/colorado-farmer-suicides.html" target="_blank" rel="noopener">Do You Look After Your Neighbors as Close as Your Crop or Herd?</a>&nbsp;<span>(2022)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 14">
+          <p>Photo essay for The New York Times.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Design and development</dd>
+          </dl>
         </div>
+        <a class="project-image" href="https://www.nytimes.com/2022/10/06/opinion/colorado-farmer-suicides.html" target="_blank" rel="noopener" style="grid-row: 13 / span 2" tabindex="-1">
+          <video src="./images/nyt/photo-story-nyt.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+        </a>
 
-        <!-- ILLUSTRATED SECTION -->
-        <hr class="section-divider">
-        <div class="gallery-container">
-          <div class="gallery-header">
-            <p class="gallery-header__kicker">Stories that I've</p>
-            <h1 class="gallery-header__title">Illustrated</h1>
-          </div>
-          <div class="gallery-grid">
-
-            <a href="https://projects.propublica.org/h2a-visa-farmworkers-operation-blooming-onion/" class="gallery-item" target="_blank">
-              <div class="gallery-item__image">
-                <img src="./images/propublica/dadu.webp" alt="">
-              </div>
-              <h3 class="gallery-item__title">The H-2A Visa Trap</h3>
-              <p class="gallery-item__artist">Dadu Shin</p>
-            </a>
-          </div>
+        <h3 class="project-title" style="grid-row: 15">
+          <a href="https://dndi.org/stories/2022/five-ways-innovation-changing-fight-against-neglected-tropical-diseases/" target="_blank" rel="noopener">Five Ways Innovation Is Changing the Fight Against Neglected Tropical Diseases</a>&nbsp;<span>(2022)</span>
+        </h3>
+        <div class="project-details" style="grid-row: 16">
+          <p>Digital campaign for DNDi.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Art direction, design and video editing</dd>
+          </dl>
         </div>
-      </main>
+        <a class="project-image" href="https://dndi.org/stories/2022/five-ways-innovation-changing-fight-against-neglected-tropical-diseases/" target="_blank" rel="noopener" style="grid-row: 15 / span 2" tabindex="-1">
+          <video src="./images/dndi/5-ways.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+        </a>
 
-    </div>
+        <h3 class="project-title" style="grid-row: 17">
+          <a href="https://www.facebook.com/share/p/1DSmdCPRG2/" target="_blank" rel="noopener">Stine Goya Sale Graphic Identity</a>
+        </h3>
+        <div class="project-details" style="grid-row: 18">
+          <p>Print and digital identity for Stine Goya.</p>
+          <dl>
+            <dt>Role</dt>
+            <dd>Brand identity, graphic design</dd>
+          </dl>
+        </div>
+        <a class="project-image" href="https://www.facebook.com/share/p/1DSmdCPRG2/" target="_blank" rel="noopener" style="grid-row: 17 / span 2" tabindex="-1">
+          <img src="./images/stine-goya/stine-goya-sale-2020.gif" alt="" loading="lazy">
+        </a>
+      </div>
+    </section>
 
-    <!-- JavaScript -->
-    <script src="./main.js"></script>
-  </body>
+    <section id="art-direction">
+      <header class="section-heading two-columns">
+        <h2>Art direction</h2>
+      </header>
+
+      <p class="art-intro">At The New York Times Opinion, I matched essays with illustrators. I loved finding the right person for each one, especially artists NYT hadn’t worked with before.</p>
+
+      <div class="featured-art">
+        <a class="art-piece" href="https://www.nytimes.com/2023/04/22/opinion/jobs-ai-chatgpt.html" target="_blank" rel="noopener">
+          <img src="./images/art/01.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Yeyei Gómez</span>
+          <span class="story-title">It’s Not the End of Work. It’s the End of Boring Work. (2023)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2023/02/10/opinion/china-politics-language.html" target="_blank" rel="noopener">
+          <img src="./images/art/10.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Xinmei Liu (Elaine)</span>
+          <span class="story-title">My Chinese Generation Is Losing the Ability to Express Itself (2023)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2022/08/02/opinion/elite-universities-campus.html" target="_blank" rel="noopener">
+          <img src="./images/art/35.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Mark Wang</span>
+          <span class="story-title">Elite Universities Are Out of Touch. Blame the Campus. (2022)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2023/02/20/opinion/facebook-section-230-supreme-court.html" target="_blank" rel="noopener">
+          <img src="./images/art/08.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Mark Pernice</span>
+          <span class="story-title">It’s Time to Tear Up Big Tech’s Get-Out-of-Jail-Free Card (2023)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2023/04/12/opinion/addiction-treatment.html" target="_blank" rel="noopener">
+          <img src="./images/art/03.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Cheyenne Goudswaard</span>
+          <span class="story-title">My Son Was Addicted and Refused Treatment. We Needed More Options. (2023)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2022/12/11/opinion/marijuana-drugs-us-policy.html" target="_blank" rel="noopener">
+          <img src="./images/art/18.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Eoin Ryan</span>
+          <span class="story-title">It’s Not Just About Pot. Our Entire Drug Policy Needs an Overhaul. (2022)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2022/10/15/opinion/hispanic-heritage-latinx-studies.html" target="_blank" rel="noopener">
+          <img src="./images/art/26.jpg" alt="" width="900" height="900" loading="lazy">
+          <span class="artist-name">Dominic Bodden</span>
+          <span class="story-title">What My Students Don’t Know About Their Own History (2022)</span>
+        </a>
+        <a class="art-piece" href="https://www.nytimes.com/2022/10/02/opinion/video-game-addiction.html" target="_blank" rel="noopener">
+          <video src="./images/art/27.mp4" poster="./images/art/27.jpg" autoplay loop muted playsinline aria-hidden="true"></video>
+          <span class="artist-name">Irene Suosalo</span>
+          <span class="story-title">I Make Video Games. I Won’t Let My Daughters Play Them. (2022)</span>
+        </a>
+      </div>
+
+      <div class="more-art">
+        <a href="https://www.nytimes.com/2023/04/15/opinion/election-denial-eric-certification.html" target="_blank" rel="noopener" title="Chris Burnett/Colibri Studios: The Threats to Our Democracy Have Gone Local"><img src="./images/art/02.jpg" alt="Chris Burnett/Colibri Studios: The Threats to Our Democracy Have Gone Local" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/04/02/opinion/humanities-liberal-arts-policy-higher-education.html" target="_blank" rel="noopener" title="Melanie Lambrick: Colleges Should Be More Than Just Vocational Schools"><img src="./images/art/04.jpg" alt="Melanie Lambrick: Colleges Should Be More Than Just Vocational Schools" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/03/16/opinion/medical-exceptions-abortion-tennessee.html" target="_blank" rel="noopener" title="PeiHsin Cho: All-or-Nothing Abortion Politics Will Leave Women With Nothing"><img src="./images/art/05.jpg" alt="PeiHsin Cho: All-or-Nothing Abortion Politics Will Leave Women With Nothing" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/07/11/opinion/republicans-abortion-prohibition.html" target="_blank" rel="noopener" title="Richard Vergez: Even if Republicans Outlaw Abortion, Americans Will Soon Rebel"><img src="./images/art/06.jpg" alt="Richard Vergez: Even if Republicans Outlaw Abortion, Americans Will Soon Rebel" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/03/12/opinion/economic-zones-global-economy.html" target="_blank" rel="noopener" title="Alex William: What Really Controls Our Global Economy"><img src="./images/art/07.jpg" alt="Alex William: What Really Controls Our Global Economy" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/02/18/opinion/cold-war-china-ukraine.html" target="_blank" rel="noopener" title="Eoin Ryan: Straight Talk on the Country’s War Addiction"><img src="./images/art/09.jpg" alt="Eoin Ryan: Straight Talk on the Country’s War Addiction" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/02/09/opinion/relationship-identity-mindset-marriage.html" target="_blank" rel="noopener" title="Hoi Chan: What I Know About Married Bliss I Learned From My Husband’s Twin"><img src="./images/art/11.jpg" alt="Hoi Chan: What I Know About Married Bliss I Learned From My Husband’s Twin" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/03/26/opinion/china-finance-banking-evergrande-crisis.html" target="_blank" rel="noopener" title="Eve Liu: How China Keeps Putting Off Its ‘Lehman Moment’"><img src="./images/art/12.jpg" alt="Eve Liu: How China Keeps Putting Off Its ‘Lehman Moment’" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/01/16/opinion/the-crypto-collapse-magical-thinking-capitalism.html" target="_blank" rel="noopener" title="Petra Péterffy: The Crypto Collapse and the End of the Magical Thinking That Infected Capitalism"><img src="./images/art/13.jpg" alt="Petra Péterffy: The Crypto Collapse and the End of the Magical Thinking That Infected Capitalism" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/30/opinion/new-york-harbor-clean-water-act.html" target="_blank" rel="noopener" title="Ana Miminoshvili: Once an Open Sewer, New York Harbor Now Teems With Life. Thank the Clean Water Act."><img src="./images/art/14.jpg" alt="Ana Miminoshvili: Once an Open Sewer, New York Harbor Now Teems With Life. Thank the Clean Water Act." width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/29/opinion/rikers-island-casino.amp.html" target="_blank" rel="noopener" title="Kyle Ellingson: Where’s the Best Place to Build a Casino in New York City?"><img src="./images/art/15.jpg" alt="Kyle Ellingson: Where’s the Best Place to Build a Casino in New York City?" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/15/opinion/car-ownership-inequality.html" target="_blank" rel="noopener" title="Yannick Lowery: Once You See the Truth About Cars, You Can’t Unsee It"><img src="./images/art/16.jpg" alt="Yannick Lowery: Once You See the Truth About Cars, You Can’t Unsee It" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/15/opinion/food-diets-meat-biodiverstiy-cop15.html" target="_blank" rel="noopener" title="Highway Michael: Why Do We Keep Destroying the Homes of The World’s Creatures? Dinner"><img src="./images/art/17.jpg" alt="Highway Michael: Why Do We Keep Destroying the Homes of The World’s Creatures? Dinner" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/10/opinion/taylor-swift-live-nation-clyde-lawrence.html" target="_blank" rel="noopener" title="Sebastian Cestaro: Taylor Swift’s Live Nation Debacle Is Just the Beginning"><img src="./images/art/19.jpg" alt="Sebastian Cestaro: Taylor Swift’s Live Nation Debacle Is Just the Beginning" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/12/05/opinion/supreme-court-elections-vote.html" target="_blank" rel="noopener" title="Kume Pather: I’m the Governor of North Carolina. This Fringe Claim Before the Supreme Court Would Upend Democracy."><img src="./images/art/20.jpg" alt="Kume Pather: I’m the Governor of North Carolina. This Fringe Claim Before the Supreme Court Would Upend Democracy." width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/11/24/opinion/sea-creatures-blue-blob.html" target="_blank" rel="noopener" title="Laurie Rowan: Are You Really So Different From the Blue Sea Blob?"><img src="./images/art/21.jpg" alt="Laurie Rowan: Are You Really So Different From the Blue Sea Blob?" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/11/21/opinion/obesity-cause.html" target="_blank" rel="noopener" title="Hayley Wall: Scientists Don’t Agree on What Causes Obesity, but They Know What Doesn’t"><img src="./images/art/22.jpg" alt="Hayley Wall: Scientists Don’t Agree on What Causes Obesity, but They Know What Doesn’t" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/11/12/opinion/mental-health-therapy-instagram.html" target="_blank" rel="noopener" title="Brian Scagnelli: The Problem With Letting Therapy-Speak Invade Everything"><img src="./images/art/23.jpg" alt="Brian Scagnelli: The Problem With Letting Therapy-Speak Invade Everything" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/11/05/opinion/election-abortion-roe-women.html" target="_blank" rel="noopener" title="Camille Deschiens: I Write About Post-Roe America Every Day. It’s Worse Than You Think."><img src="./images/art/24.jpg" alt="Camille Deschiens: I Write About Post-Roe America Every Day. It’s Worse Than You Think." width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/10/19/opinion/covid-pandemic-failures.html" target="_blank" rel="noopener" title="George Wylesol: We Advised Biden on the Pandemic. Much Work Remains to Face the Next Crisis."><img src="./images/art/25.jpg" alt="George Wylesol: We Advised Biden on the Pandemic. Much Work Remains to Face the Next Crisis." width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/09/13/opinion/burnout-quiet-quitting.html" target="_blank" rel="noopener" title="Jeffrey Kam: There’s a Better Way to Reclaim Your Time Than ‘Quiet Quitting’"><img src="./images/art/28.jpg" alt="Jeffrey Kam: There’s a Better Way to Reclaim Your Time Than ‘Quiet Quitting’" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/09/08/opinion/travel-childhood-homes.html" target="_blank" rel="noopener" title="Marine Buffard: You Can Go Home Again, but It’s Complicated"><img src="./images/art/29.jpg" alt="Marine Buffard: You Can Go Home Again, but It’s Complicated" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/09/02/opinion/amazon-health-care.html" target="_blank" rel="noopener" title="Sandro Rybak: Not Even Amazon Can Deliver a Fix for America’s Broken Health Care"><img src="./images/art/30.jpg" alt="Sandro Rybak: Not Even Amazon Can Deliver a Fix for America’s Broken Health Care" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2023/03/22/opinion/remote-work-salesforce-meta-working-from-home.html" target="_blank" rel="noopener" title="Jill Senft: Is Working From Home Really Working?"><img src="./images/art/31.jpg" alt="Jill Senft: Is Working From Home Really Working?" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/08/31/opinion/abortion-fetal-personhood.html" target="_blank" rel="noopener" title="Lannes Laura: The Next Step in the Anti-Abortion Playbook Is Becoming Clear"><img src="./images/art/32.jpg" alt="Lannes Laura: The Next Step in the Anti-Abortion Playbook Is Becoming Clear" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/08/19/opinion/liberals-constitution.html" target="_blank" rel="noopener" title="Daniel Zender: Why Liberals Need to Radically Change the Rules of Our Politics"><img src="./images/art/33.jpg" alt="Daniel Zender: Why Liberals Need to Radically Change the Rules of Our Politics" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/08/13/opinion/group-chats-social-media.html" target="_blank" rel="noopener" title="Rui Pu: The Last Place Left Online for Real Conversation"><img src="./images/art/34.jpg" alt="Rui Pu: The Last Place Left Online for Real Conversation" width="280" height="280" loading="lazy"></a>
+        <a href="https://www.nytimes.com/2022/07/21/opinion/racism-paid-leave-child-care.html" target="_blank" rel="noopener" title="Dakarai Akil: There’s a Reason We Can’t Have Nice Things"><img src="./images/art/36.jpg" alt="Dakarai Akil: There’s a Reason We Can’t Have Nice Things" width="280" height="280" loading="lazy"></a>
+      </div>
+      <p class="more-artists">Also with Chris Burnett/Colibri Studios, Melanie Lambrick, PeiHsin Cho, Richard Vergez, Alex William, Hoi Chan, Eve Liu, Petra Péterffy, Ana Miminoshvili, Kyle Ellingson, Yannick Lowery, Highway Michael, Sebastian Cestaro, Kume Pather, Laurie Rowan, Hayley Wall, Brian Scagnelli, Camille Deschiens, George Wylesol, Jeffrey Kam, Marine Buffard, Sandro Rybak, Jill Senft, Lannes Laura, Daniel Zender, Rui Pu and Dakarai Akil</p>
+    </section>
+
+    <section id="about">
+      <header class="section-heading two-columns">
+        <h2>About</h2>
+      </header>
+
+      <div class="about">
+        <div class="about-bio">
+          <p>I’m an interactive story designer at ProPublica, where I design and build investigations for the web. I work from the first sketch through the final code, mostly on stories that are hard to read and important to get right.</p>
+          <p>I studied architecture at Mount Holyoke and design and technology at Parsons. Before ProPublica I was a design fellow at The New York Times, and worked for the United Nations and Stine Goya in Copenhagen.</p>
+          <p>I live in New York.</p>
+        </div>
+        <dl class="about-facts">
+          <dt>Tools</dt>
+          <dd>My intuition, code, typography, art direction and design systems</dd>
+          <dt>Contact</dt>
+          <dd><a href="mailto:zisiga0@gmail.com">zisiga0@gmail.com</a></dd>
+        </dl>
+
+        <div class="awards" id="awards">
+          <p>I’ve had the honor of receiving some awards.</p>
+          <h3>Awards</h3>
+          <ul>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://www.propublica.org/awards/national-magazine-award-finalists-2" target="_blank" rel="noopener">National Magazine Award, finalist</a></p>
+              <p class="award-category">Best Illustrated Stories</p>
+            </div>
+            <div class="award-project">
+              <p>The H-2A Visa Trap</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://nabjonline.org/blog/nabj-announces-2026-salute-to-excellence-awards-winners/" target="_blank" rel="noopener">NABJ Salute to Excellence Award</a></p>
+              <p class="award-category">Digital Media, Business</p>
+            </div>
+            <div class="award-project">
+              <p>Deleting DEI</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/results/" target="_blank" rel="noopener">Society for News Design, Bronze Medal</a></p>
+              <p class="award-category">Video Production. Also an Award of Excellence, Use of Video</p>
+            </div>
+            <div class="award-project">
+              <p>Before a Breath: America’s Stillbirth Crisis</p>
+              <p class="award-publication">ProPublica and The WNET Group</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Individual Portfolio, Story Page Design</p>
+            </div>
+            <div class="award-project">
+              <p>Zisiga Mukulu</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Story Page Design and Commissioned Illustration</p>
+            </div>
+            <div class="award-project">
+              <p>The H-2A Visa Trap</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Use of Typography</p>
+            </div>
+            <div class="award-project">
+              <p>Deleting DEI</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2026</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">New Site, App or Landing Page</p>
+            </div>
+            <div class="award-project">
+              <p>The Men Trump Deported to a Salvadoran Prison</p>
+              <p class="award-publication">ProPublica, The Texas Tribune, Alianza Rebelde Investiga and Cazadores de Fake News</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2025</p>
+            <div class="award-name">
+              <p><a href="https://www.propublica.org/article/propublica-wins-pulitzer-prize-public-service-2025" target="_blank" rel="noopener">Pulitzer Prize, finalist</a></p>
+              <p class="award-category">Explanatory Reporting</p>
+            </div>
+            <div class="award-project">
+              <p>America’s Mental Barrier</p>
+              <p class="award-publication">ProPublica. A series that includes Why I Left the Network</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2025</p>
+            <div class="award-name">
+              <p><a href="https://www.propublica.org/atpropublica/propublica-and-partners-nominated-for-multiple-national-magazine-awards" target="_blank" rel="noopener">National Magazine Award, finalist</a></p>
+              <p class="award-category">Best News and Design</p>
+            </div>
+            <div class="award-project">
+              <p>A Memorial for the Children Lost to Stillbirth</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2025</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd46-results/" target="_blank" rel="noopener">Society for News Design, Silver Medal</a></p>
+              <p class="award-category">Page Design, Health</p>
+            </div>
+            <div class="award-project">
+              <p>A Memorial for the Children Lost to Stillbirth</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2025</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd46-results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Page Design, Health, and Photo Story Design</p>
+            </div>
+            <div class="award-project">
+              <p>Why I Left the Network</p>
+              <p class="award-publication">ProPublica and NPR</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2025</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd46-results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Page Design, Investigative</p>
+            </div>
+            <div class="award-project">
+              <p>Toddler Formula Documents</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2024</p>
+            <div class="award-name">
+              <p><a href="https://www.texastribune.org/2024/05/06/texas-tribune-pulitzer-prize-finalist" target="_blank" rel="noopener">Pulitzer Prize, finalist</a></p>
+              <p class="award-category">Explanatory Reporting</p>
+            </div>
+            <div class="award-project">
+              <p>Someone Tell Me What to Do</p>
+              <p class="award-publication">ProPublica, The Texas Tribune and Frontline</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2024</p>
+            <div class="award-name">
+              <p><a href="https://www.propublica.org/atpropublica/propublica-the-texas-tribune-and-frontline-win-national-magazine-award" target="_blank" rel="noopener">National Magazine Award</a></p>
+              <p class="award-category">Reporting</p>
+            </div>
+            <div class="award-project">
+              <p>Someone Tell Me What to Do</p>
+              <p class="award-publication">ProPublica, The Texas Tribune and Frontline</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2024</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd45-results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Investigative Design and Audio Design</p>
+            </div>
+            <div class="award-project">
+              <p>Someone Tell Me What to Do</p>
+              <p class="award-publication">ProPublica and The Texas Tribune</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2024</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd45-results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Line of Coverage, Opinions</p>
+            </div>
+            <div class="award-project">
+              <p>America in Focus</p>
+              <p class="award-publication">The New York Times, Opinion</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2024</p>
+            <div class="award-name">
+              <p><a href="https://snd.org/snd45-results/" target="_blank" rel="noopener">Society for News Design, Award of Excellence</a></p>
+              <p class="award-category">Team Portfolio</p>
+            </div>
+            <div class="award-project">
+              <p>ProPublica Graphics Team</p>
+              <p class="award-publication">ProPublica</p>
+            </div>
+          </li>
+          <li class="award">
+            <p class="award-year">2019</p>
+            <div class="award-name">
+              <p>Best of Swiss Web Award</p>
+              <p class="award-category">Website redesign</p>
+            </div>
+            <div class="award-project">
+              <p>UNOPS.org</p>
+              <p class="award-publication">United Nations Office for Project Services</p>
+            </div>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer two-columns">
+    <p>© 2026 Zisiga Mukulu</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+</body>
 </html>
-
-<!-- 
-  ███████╗██╗███████╗██╗ ██████╗  █████╗ 
-  Built with love by Zisiga 
-  Interactive Story Designer © 2025
--->

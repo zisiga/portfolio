@@ -1,0 +1,1018 @@
+/*
+  Zisiga Mukulu, portfolio, 2026
+
+  The layout is a 12-column grid. Press G on any page to see it.
+  Spacing goes up in steps of 8px. All text is set in Mercure.
+*/
+
+
+/* ===== Fonts ===== */
+
+@font-face {
+  font-family: "Mercure";
+  src: url("mercure-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mercure";
+  src: url("mercure-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ===== Colors, spacing and type ===== */
+
+:root {
+  /* Colors */
+  --background: #fffcf8;
+  --text-color: #000;
+  --placeholder-color: #8f8a85;  /* unfinished text */
+  --muted-text: #8a847d;         /* credits and captions */
+  --border-color: #e9e4de;
+  --image-background: #f3eee8;
+
+  /* Grid */
+  --columns: 12;
+  --page-margin: 1rem;
+  --column-gap: 1rem;
+
+  /* Spacing, named by size in pixels */
+  --space-8: 0.5rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --project-gap: clamp(13rem, 7rem + 10.5vw, 20rem);  /* space under every project */
+
+  /* Type */
+  --font-size-small: 1rem;                     /* 16px */
+  --font-size-body: 1.25rem;                   /* 20px */
+  --font-size-large: clamp(2rem, 3.3vw, 3rem);  /* 32 to 48px */
+  --line-height: 1.2;
+  --reading-width: 30em;
+
+  --font-family: "Mercure", Georgia, serif;
+  --top-bar-height: 2.5rem;
+}
+
+
+/* ===== Color change for About ===== */
+
+/* Telling the browser these are colors lets it fade between them */
+@property --background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fffcf8;
+}
+
+@property --muted-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8a847d;
+}
+
+@property --border-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9e4de;
+}
+
+body {
+  transition:
+    --background 0.7s ease,
+    --muted-text 0.7s ease,
+    --border-color 0.7s ease;
+}
+
+/* about-color.js adds this class when About comes into view */
+body.is-colorful {
+  --background: #d3e7fa;
+  --muted-text: #4a6580;
+  --border-color: #b2cfe9;
+}
+
+
+/* ===== Base ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: var(--line-height);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+  outline: 1px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+img,
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Small capitals: names, titles, labels, navigation */
+.top-bar,
+.section-heading,
+.project-title,
+.project-details dt,
+.project-facts,
+.next-project,
+.site-footer {
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.page {
+  padding: 0 var(--page-margin) var(--space-96);
+}
+
+
+/* ===== Grid ===== */
+
+.two-columns,
+.project-grid,
+.intro,
+.project-intro,
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--column-gap);
+}
+
+/* Two halves with a hairline on top. The second half starts on column 7. */
+.two-columns {
+  row-gap: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border-color);
+}
+
+.two-columns > * {
+  grid-column: span 6;
+}
+
+
+/* ===== Top bar ===== */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--top-bar-height);
+  background: var(--background);
+}
+
+.top-bar ul {
+  display: flex;
+  gap: var(--space-24);
+  list-style: none;
+}
+
+
+/* ===== Intro ===== */
+
+.intro {
+  padding: var(--space-96) 0 var(--space-64);
+  font-size: var(--font-size-large);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Lines break by phrase on desktop: each .intro-line in the HTML is one line */
+.intro p {
+  grid-column: 1 / span 10;
+  text-wrap: balance;
+}
+
+@media (min-width: 1001px) {
+  .intro .intro-line {
+    display: block;
+  }
+}
+
+.intro p + p {
+  margin-top: 0.45em;
+}
+
+.intro a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+
+/* ===== Sections ===== */
+
+.section-heading {
+  margin: var(--space-96) 0 var(--space-32);
+}
+
+.section-heading h2 {
+  font: inherit;
+}
+
+.section-heading p {
+  text-align: right;
+  color: var(--text-color);
+}
+
+.image-frame {
+  overflow: hidden;
+  background: var(--image-background);
+}
+
+.image-frame img,
+.image-frame video {
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ===== Projects (Designed and made) ===== */
+
+/* The section label sticks too, and the titles pile up beneath it */
+#projects .section-heading {
+  position: sticky;
+  top: var(--top-bar-height);
+  z-index: 2;
+  margin-bottom: 0;
+  padding-bottom: var(--space-8);
+  /* Paper only over columns 1–4, the same width as the titles below */
+  --titles-width: calc((100% - 11 * var(--column-gap)) / 3 + 3 * var(--column-gap));
+  background: linear-gradient(to right,
+    var(--background) var(--titles-width), transparent var(--titles-width));
+}
+
+#projects .project-grid {
+  margin-top: var(--space-24);
+}
+
+/* Text in columns 1–4, the image in 5–8, a second image (if any) in 9–12 */
+.project-grid {
+  grid-auto-rows: min-content auto;   /* title row stays one line tall */
+  row-gap: 0;
+}
+
+.project-title,
+.project-details {
+  grid-column: 1 / span 4;
+  padding-right: var(--space-32);
+}
+
+/* Every project image gets the same 4:3 frame */
+.project-image {
+  grid-column: 5 / span 4;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--project-gap);
+  overflow: hidden;
+  background: var(--image-background);
+}
+
+.project-image img,
+.project-image video {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mockups have their own background, so show them uncropped */
+.project-image .uncropped {
+  object-fit: contain;
+}
+
+.project-image:hover {
+  opacity: 0.9;
+}
+
+/* One wide image across both image columns, kept at its own shape */
+.project-image--wide {
+  grid-column: 5 / span 8;
+  aspect-ratio: 2024 / 1080;
+}
+
+/* A thin gray edge for images that need one */
+.project-image--outlined {
+  border: 1px solid #bbb;
+}
+
+/* Gallery: several images in one frame. Swipe or scroll sideways to move
+   through them. gallery.js adds the arrows and count underneath. */
+.project-gallery {
+  grid-column: 5 / span 4;
+  align-self: start;
+  margin-bottom: calc(var(--project-gap) - 2rem);   /* minus the arrows */
+}
+
+.project-gallery--right {
+  grid-column: 9 / span 4;
+}
+
+.project-gallery--wide {
+  grid-column: 5 / span 8;
+}
+
+.gallery {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;   /* no accidental browser "back" */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--image-background);
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.project-gallery--wide .gallery {
+  aspect-ratio: 1600 / 852;
+}
+
+.gallery:focus-visible {
+  outline: 1px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.gallery a {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery .uncropped {
+  object-fit: contain;
+}
+
+.gallery-controls {
+  display: flex;
+  height: 2rem;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+}
+
+.gallery-controls button {
+  padding: var(--space-8);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gallery-controls button:last-child {
+  padding-right: 0;
+}
+
+.gallery-controls button:disabled {
+  color: var(--muted-text);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gallery-controls button:focus-visible {
+  outline: 1px solid var(--text-color);
+}
+
+/* A row still waiting for its picture */
+.project-image:has(.placeholder-text) {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--placeholder-color);
+  background: none;
+}
+
+.project-image--right {
+  grid-column: 9 / span 4;
+}
+
+/* Titles stick as you scroll and pile up into a running list.
+   project-titles.js sets each one's offset from the titles above it. */
+.project-title {
+  position: sticky;
+  top: var(--top-bar-height);
+  z-index: 1;
+  align-self: start;
+  font: inherit;
+  font-size: var(--font-size-small);
+  background: var(--background);
+  /* Paper behind each stuck title, from the page edge to the end of
+     column 4, so the pile never reaches over the images. */
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(0 0 -1px -100vmax);
+  text-wrap: balance;       /* even line lengths */
+}
+
+.project-title span {
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+.project-details {
+  align-self: start;
+  max-width: 18em;
+  padding-top: var(--space-16);
+}
+
+.project-details dl {
+  margin-top: var(--space-16);
+  padding-left: var(--space-24);
+}
+
+.project-details dd {
+  margin-top: 2px;
+}
+
+.project-details .project-credits {
+  color: var(--muted-text);
+}
+
+/* Credits in italics; the small-capital labels stay upright */
+.project-details dd.project-credits,
+.credits dd {
+  font-style: italic;
+}
+
+.project-details dd + dt {
+  margin-top: var(--space-8);
+}
+
+
+/* ===== Art direction ===== */
+
+.art-intro {
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+/* Eight pieces, four across, square as they were drawn */
+.featured-art {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-48) var(--column-gap);
+  margin-top: var(--space-48);
+}
+
+.featured-art img,
+.featured-art video {
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--image-background);
+}
+
+.artist-name,
+.story-title {
+  display: block;
+  font-size: var(--font-size-small);
+}
+
+.artist-name {
+  margin-top: var(--space-8);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.story-title {
+  margin-top: 2px;
+  max-width: 22em;
+  color: var(--muted-text);
+  text-wrap: pretty;
+}
+
+/* The rest, small: fourteen across, two rows */
+.more-art {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: var(--space-64);
+}
+
+.more-art img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--image-background);
+}
+
+.more-art a:hover,
+.art-piece:hover img,
+.art-piece:hover video {
+  opacity: 0.85;
+}
+
+.more-artists {
+  margin-top: var(--space-16);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  color: var(--muted-text);
+  text-wrap: pretty;
+}
+
+
+/* The "wheeeeeee" on the way down to About (wheee.js) */
+.wheee {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(4.5rem, 11vw, 12rem);   /* bigger than this and Mercure looks bold */
+  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  mix-blend-mode: difference;   /* readable over any color or picture */
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+/* Every letter holds its place from the start, so the word never jumps */
+.wheee span {
+  opacity: 0;
+  will-change: transform;
+}
+
+.wheee .is-visible {
+  opacity: 1;
+}
+
+.wheee.is-fading {
+  opacity: 0;
+}
+
+
+/* ===== Project pages ===== */
+
+.project-intro {
+  row-gap: var(--space-48);
+  padding: var(--space-96) 0 var(--space-48);
+}
+
+.project-tagline {
+  grid-column: 1 / span 8;
+  font-size: var(--font-size-large);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.project-intro .two-columns {
+  grid-column: 1 / -1;
+}
+
+.project-facts h1 {
+  margin-bottom: var(--space-8);
+  font: inherit;
+}
+
+.project-facts p {
+  color: var(--text-color);
+}
+
+.project-story {
+  max-width: var(--reading-width);
+}
+
+.project-story p {
+  margin-bottom: var(--space-16);
+  line-height: 1.4;
+}
+
+.project-story .built-with {
+  color: var(--text-color);
+}
+
+/* Credits, as the story ran them */
+.credits {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-8) var(--space-24);
+  margin-top: var(--space-32);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border-color);
+  line-height: 1.3;
+  color: var(--muted-text);
+}
+
+.credits dt {
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-story .placeholder-text {
+  color: var(--placeholder-color);
+}
+
+.project-story a {
+  text-decoration: underline;
+}
+
+/* Images sit close together, in halves and thirds, uncropped */
+.image-grid {
+  gap: 6px;
+  align-items: start;
+}
+
+.full-width {
+  grid-column: span 12;
+}
+
+.two-thirds {
+  grid-column: span 8;
+}
+
+.half {
+  grid-column: span 6;
+}
+
+.third {
+  grid-column: span 4;
+}
+
+
+.image-grid .image-frame {
+  aspect-ratio: 3 / 2;
+}
+
+/* Full phone screens, three across */
+.image-grid .image-frame--phone {
+  aspect-ratio: 390 / 844;
+}
+
+.image-grid .image-frame img,
+.image-grid .image-frame video {
+  object-fit: contain;
+}
+
+.placeholder-image .image-frame {
+  border: 1px dashed var(--placeholder-color);
+  background: none;
+}
+
+.placeholder-image figcaption {
+  margin-top: var(--space-8);
+}
+
+.next-project {
+  margin-top: var(--space-96);
+}
+
+.next-project p {
+  color: var(--text-color);
+}
+
+/* Placeholder text. Delete class="placeholder-text" once your own words are in. */
+.placeholder-text {
+  padding-left: var(--space-8);
+  border-left: 1px dashed currentColor;
+  color: var(--placeholder-color);
+  font-style: italic;
+}
+
+
+/* ===== About ===== */
+
+#about {
+  margin-top: var(--space-96);
+  padding-top: var(--space-64);
+}
+
+#about .section-heading {
+  margin-top: 0;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  row-gap: var(--space-16);
+}
+
+.about-bio {
+  grid-column: 1 / span 6;
+  padding-right: var(--space-32);
+  max-width: 34em;
+}
+
+.about-bio p {
+  text-wrap: pretty;
+}
+
+.about-bio p + p {
+  margin-top: var(--space-16);
+}
+
+/* Starts on column 7, in line with the stories in the awards list */
+.about-facts {
+  grid-column: 7 / span 6;
+}
+
+.about-facts dt {
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-facts dd {
+  margin-top: 2px;
+}
+
+.about-facts dd + dt {
+  margin-top: var(--space-16);
+}
+
+.about-facts a {
+  text-decoration: underline;
+}
+
+
+/* ===== Awards ===== */
+
+/* Inside About, across the full width */
+.awards {
+  grid-column: 1 / -1;
+  scroll-margin-top: calc(var(--top-bar-height) + var(--space-24));
+}
+
+.awards h3 {
+  margin-top: var(--space-48);
+  font: inherit;
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.awards .award:first-child {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--border-color);
+}
+
+.awards ul {
+  list-style: none;
+}
+
+/* Year in columns 1–2, award in 3–6, project in 7–12 */
+.award {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  padding: var(--space-16) 0;
+}
+
+.award + .award {
+  border-top: 1px solid var(--border-color);
+}
+
+.award-year {
+  grid-column: 1 / span 2;
+}
+
+.award-name {
+  grid-column: 3 / span 4;
+  padding-right: var(--space-16);
+}
+
+.award-project {
+  grid-column: 7 / span 6;
+}
+
+
+.award-category,
+.award-publication {
+  margin-top: 2px;
+  color: var(--muted-text);
+}
+
+.awards a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* The award line under a project’s title */
+.project-facts .project-award {
+  max-width: 24em;
+  margin-top: var(--space-16);
+}
+
+.project-facts .project-award + .project-award {
+  margin-top: var(--space-8);
+}
+
+
+/* ===== Footer ===== */
+
+.site-footer {
+  margin-top: var(--space-96);
+  color: var(--text-color);
+}
+
+.site-footer a {
+  text-align: right;
+}
+
+.site-footer a:hover {
+  color: var(--text-color);
+}
+
+
+/* ===== Grid overlay (press G) ===== */
+
+.grid-overlay {
+  position: fixed;
+  inset: 0 var(--page-margin);
+  z-index: 4;
+  display: none;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  pointer-events: none;
+}
+
+.grid-overlay.is-visible {
+  display: grid;
+}
+
+.grid-overlay span {
+  background: rgb(255 52 0 / 0.08);
+  border-inline: 1px solid rgb(255 52 0 / 0.35);
+}
+
+
+/* ===== Small screens ===== */
+
+@media (max-width: 1000px) {
+  .featured-art {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credits {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .credits dd + dt {
+    margin-top: var(--space-8);
+  }
+
+  .intro p,
+  .project-tagline {
+    grid-column: 1 / span 10;
+  }
+}
+
+@media (max-width: 720px) {
+  .project-grid > * {
+    grid-column: 1 / -1;
+    grid-row: auto !important;
+  }
+
+  .project-title {
+    position: static;
+  }
+
+  .project-title,
+  .project-details {
+    padding-right: 0;
+  }
+
+  .project-grid {
+    grid-auto-rows: auto;
+  }
+
+  #projects .section-heading {
+    position: static;
+  }
+
+  .project-image {
+    margin: var(--space-16) 0 var(--space-48);
+  }
+
+  .project-image--wide {
+    grid-column: 1 / -1;
+  }
+
+  .project-gallery {
+    margin: var(--space-16) 0 var(--space-48);
+  }
+
+  .project-image + .project-gallery--right {
+    margin-top: 0;
+  }
+
+  .project-image:has(+ .project-gallery--right) {
+    margin-bottom: 6px;
+  }
+
+  .project-details {
+    padding-top: var(--space-8);
+  }
+
+  .project-details dl {
+    margin-top: var(--space-8);
+  }
+
+  .project-image:has(+ .project-image--right) {
+    margin-bottom: 0;
+  }
+
+  .featured-art {
+    row-gap: var(--space-32);
+  }
+
+  .more-art {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .two-columns > * {
+    grid-column: 1 / -1;
+  }
+
+  .section-heading p {
+    text-align: left;
+  }
+
+  .image-grid > * {
+    grid-column: 1 / -1;
+  }
+
+  .about {
+    row-gap: var(--space-32);
+  }
+
+  .about > * {
+    grid-column: 1 / -1;
+  }
+
+  .about-bio {
+    padding-right: 0;
+  }
+
+  .award-year {
+    grid-column: 1 / span 2;
+  }
+
+  .award-name {
+    grid-column: 3 / -1;
+    padding-right: 0;
+  }
+
+  .award-project {
+    grid-column: 3 / -1;
+    margin-top: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
