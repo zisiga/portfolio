@@ -144,15 +144,19 @@ video {
   height: auto;
 }
 
-/* Small capitals: names, titles, labels, navigation */
+/* Small capitals: only the site name, navigation, section headings and footer.
+   Project titles, labels and artist names are in regular sentence case. */
 .top-bar,
 .section-heading,
-.project-title,
-.project-details dt,
 .site-footer {
   font-size: var(--font-size-small);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.project-title,
+.project-details dt {
+  font-size: var(--font-size-small);
 }
 
 .page {
@@ -495,8 +499,6 @@ video {
 
 .artist-name {
   margin-top: var(--space-8);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .story-title {
@@ -608,8 +610,7 @@ video {
 
 .about-facts dt {
   font-size: var(--font-size-small);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--muted-text);
 }
 
 .about-facts dd {
@@ -637,8 +638,7 @@ video {
   margin-top: var(--space-48);
   font: inherit;
   font-size: var(--font-size-small);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--muted-text);
 }
 
 .awards .award:first-child {
