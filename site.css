@@ -316,8 +316,38 @@ video {
   object-fit: contain;
 }
 
-.project-image:hover {
-  opacity: 0.9;
+.project-image:hover img,
+.project-image:hover video {
+  transform: scale(1.03);
+}
+
+.project-image img,
+.project-image video {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Fade up as each project scrolls into view (motion.js adds these classes) */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image img,
+  .project-image video {
+    transition: none;
+  }
+
+  .project-image:hover img,
+  .project-image:hover video {
+    transform: none;
+  }
 }
 
 /* One wide image across both image columns, kept at its own shape */
