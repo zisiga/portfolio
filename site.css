@@ -798,8 +798,19 @@ video {
     grid-column: 1 / -1;
   }
 
-  .section-heading p {
+  .section-heading p,
+  .site-footer a {
     text-align: left;
+  }
+
+  /* More room under the headings that come after the projects */
+  #art-direction .section-heading,
+  #about .section-heading {
+    margin-bottom: var(--space-64);
+  }
+
+  .awards .award:first-child {
+    margin-top: var(--space-32);
   }
 
   .about {
