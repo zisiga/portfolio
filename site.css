@@ -441,7 +441,13 @@ video {
 .project-details {
   align-self: start;
   max-width: 18em;
-  padding-top: var(--space-16);
+  padding-top: var(--space-24);
+}
+
+/* The line under each title is smaller than the title */
+.project-details > p {
+  font-size: var(--font-size-small);
+  line-height: 1.25;
 }
 
 .project-details a {
