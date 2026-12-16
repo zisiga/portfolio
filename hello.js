@@ -4,7 +4,7 @@ const heading = "font: italic 32px Georgia, serif;";
 const body = "font: 14px/1.5 Georgia, serif;";
 
 console.log(
-  "%cOh, hello!%c\n" +
+  "%cOh hi, hi.%c\n" +
     "You opened the console, so we'd probably get along.\n\n" +
     "Press G to see the grid.\n" +
     "Click About to go wheeeeeee.\n\n" +
