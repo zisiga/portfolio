@@ -529,6 +529,13 @@ video {
 
 .project-details dd.project-credits {
   color: var(--muted-text);
+  grid-column: 2;
+  padding-top: 0;
+}
+
+/* The "Credits" label is gone: the gray credits sit right under Role */
+.project-details dt.project-credits {
+  display: none;
 }
 
 
