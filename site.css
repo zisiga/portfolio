@@ -29,11 +29,11 @@
 
 :root {
   /* Colors */
-  --background: #ffffff;
-  --text-color: #000;
-  --muted-text: #757a80;         /* credits and captions */
-  --border-color: #e3e6e9;
-  --image-background: #f1f3f5;
+  --background: #000000;
+  --text-color: #ffffff;
+  --muted-text: #8d9298;         /* credits and captions */
+  --border-color: #2a2d31;
+  --image-background: #111214;
 
   /* Grid */
   --columns: 12;
@@ -57,29 +57,31 @@
   --line-height: 1.2;
 
   --font-family: "Mercure", Georgia, serif;
+  color-scheme: dark;
   --top-bar-height: 2.5rem;
 }
 
 
 /* ===== Color change for About ===== */
+/* On black, About fades to a deep midnight blue */
 
 /* Telling the browser these are colors lets it fade between them */
 @property --background {
   syntax: "<color>";
   inherits: true;
-  initial-value: #ffffff;
+  initial-value: #000000;
 }
 
 @property --muted-text {
   syntax: "<color>";
   inherits: true;
-  initial-value: #757a80;
+  initial-value: #8d9298;
 }
 
 @property --border-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: #e3e6e9;
+  initial-value: #2a2d31;
 }
 
 body {
@@ -91,9 +93,9 @@ body {
 
 /* about-color.js adds this class when About comes into view */
 body.is-colorful {
-  --background: #d3e7fa;
-  --muted-text: #4a6580;
-  --border-color: #b2cfe9;
+  --background: #0a1a2e;
+  --muted-text: #8fa9c4;
+  --border-color: #1f3855;
 }
 
 
@@ -311,7 +313,7 @@ video {
 
 /* A thin gray edge for images that need one */
 .project-image--outlined {
-  border: 1px solid #bbb;
+  border: 1px solid #3a3d41;
 }
 
 /* Gallery: several images in one frame. Swipe or scroll sideways to move
