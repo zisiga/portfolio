@@ -33,6 +33,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("libre-franklin-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 /* ===== Colors, spacing and type ===== */
 
@@ -514,7 +522,8 @@ video {
   line-height: 1.35;
 }
 
-.project-details a {
+.project-details a,
+.story-title a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
@@ -595,6 +604,7 @@ video {
 
 .artist-name {
   margin-top: var(--space-8);
+  font-weight: 700;
 }
 
 .story-title {
@@ -618,9 +628,7 @@ video {
   background: var(--image-background);
 }
 
-.more-art a:hover,
-.art-piece:hover img,
-.art-piece:hover video {
+.more-art a:hover {
   opacity: 0.85;
 }
 
