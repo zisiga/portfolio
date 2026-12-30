@@ -562,8 +562,10 @@ video {
 /* ===== Art direction ===== */
 
 .art-intro {
-  max-width: 24em;
-  text-wrap: balance;
+  /* Same width as the project text: four columns, at most 18em */
+  max-width: min(18em, calc((100% + var(--column-gap)) / 3 - var(--column-gap)));
+  padding-right: var(--space-32);
+  text-wrap: pretty;
 }
 
 /* Eight pieces, four across, square as they were drawn */
@@ -582,9 +584,13 @@ video {
 }
 
 .artist-name,
-.story-title {
+.story-title,
+.more-artists {
   display: block;
-  font-size: var(--font-size-small);
+  font-family: "Libre Franklin", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 .artist-name {
@@ -620,8 +626,6 @@ video {
 
 .more-artists {
   margin-top: var(--space-16);
-  font-size: var(--font-size-small);
-  line-height: 1.4;
   color: var(--muted-text);
   text-wrap: pretty;
 }
@@ -847,8 +851,13 @@ video {
   }
 
   .project-title,
-  .project-details {
+  .project-details,
+  .art-intro {
     padding-right: 0;
+  }
+
+  .art-intro {
+    max-width: 18em;
   }
 
   .project-grid {
