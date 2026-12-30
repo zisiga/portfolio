@@ -47,8 +47,8 @@
 :root {
   /* Colors */
   --background: #000000;
-  --text-color: #ffffff;
-  --muted-text: #8d9298;         /* credits and captions */
+  --text-color: #f5f5f7;         /* a soft white, less glare on black */
+  --muted-text: #a1a1a6;         /* credits and captions */
   --border-color: #2a2d31;
   --image-background: #111214;
   --rule-color: #6b6f74;         /* thin rules in project details */
@@ -93,7 +93,7 @@
 @property --muted-text {
   syntax: "<color>";
   inherits: true;
-  initial-value: #8d9298;
+  initial-value: #a1a1a6;
 }
 
 @property --border-color {
@@ -111,6 +111,7 @@ body {
 
 /* about-color.js adds this class when About comes into view */
 body.is-colorful {
+  --text-color: #ffffff;
   --background: #1448d6;
   --muted-text: #b9ccff;
   --border-color: #3f6be8;
