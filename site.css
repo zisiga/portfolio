@@ -481,8 +481,8 @@ video {
   z-index: 1;
   align-self: start;
   font: inherit;
-  font-size: clamp(1.375rem, 1.95vw, 1.75rem);  /* 28px, smaller on small laptops */
-  line-height: 1.12;
+  font-size: var(--font-size-body);  /* same as the Art direction text */
+  line-height: var(--line-height);
   padding-bottom: var(--space-8);   /* keeps titles apart in the list */
   background: var(--background);
   /* Paper behind each stuck title, from the page edge to the end of
@@ -843,7 +843,6 @@ video {
 
   .project-title {
     position: static;
-    font-size: 1.75rem;
   }
 
   .project-title,
