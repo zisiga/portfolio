@@ -1,6 +1,7 @@
 // As you scroll through "Designed and made", each project's title sticks to
-// the top. When the next project arrives, the title above it slides up and
-// closes. Hover over the current title to see the full list.
+// the top. It slides up and closes as its own project scrolls away, so it
+// never sits above someone else's. Hover over the heading or the current title
+// to see the full list.
 //
 // This only runs on wider screens. Phones show a plain list.
 
@@ -16,6 +17,7 @@ const wideScreen = window.matchMedia("(min-width: 721px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let titleHeights = [];
+let projectHeights = [];    // from the top of each project's text to the end of its text or images
 let topOfList = 0;          // where the first title sticks, just below the heading
 let listOpenness = 0;       // 0 is closed, 1 is fully open
 let listShouldOpen = false;
@@ -41,16 +43,25 @@ function matchTextToImages() {
 
   if (!wideScreen.matches) return;
 
+  projectHeights = [];
+
   // Measure everything first, then change it
   const neededHeights = projectTitles.map((title, index) => {
     let tallestImage = 0;
+    let imageWithoutSpace = 0;
     let image = allDetails[index].nextElementSibling;
 
     while (image && image.matches(".project-image, .project-gallery")) {
       const spaceBelow = parseFloat(getComputedStyle(image).marginBottom);
       tallestImage = Math.max(tallestImage, getHeight(image) + spaceBelow);
+      imageWithoutSpace = Math.max(imageWithoutSpace, getHeight(image));
       image = image.nextElementSibling;
     }
+
+    projectHeights[index] = Math.max(
+      getHeight(allDetails[index]),
+      imageWithoutSpace - getHeight(title)
+    );
 
     return tallestImage - getHeight(title);
   });
@@ -78,6 +89,12 @@ function updateTitles() {
     return keepBetween0And1(1 - distanceToList / CLOSING_DISTANCE);
   });
 
+  // How far each project has scrolled away: 0 is still here, 1 is gone
+  const departures = normalPositions.map((position, index) => {
+    const distanceLeft = position + projectHeights[index] - topOfList;
+    return keepBetween0And1(1 - distanceLeft / CLOSING_DISTANCE);
+  });
+
   // Ease the list open or closed when someone hovers
   const targetOpenness = listShouldOpen ? 1 : 0;
   const remaining = targetOpenness - listOpenness;
@@ -85,8 +102,10 @@ function updateTitles() {
 
   // How much of each title shows: 1 is all of it, 0 is none
   const visibleAmounts = projectTitles.map((title, index) => {
-    const nextArrival = arrivals[index + 1] ?? 0;
-    const amountWhenClosed = reducedMotion.matches ? 1 : 1 - nextArrival;
+    const departure = departures[index];
+    const amountWhenClosed = reducedMotion.matches
+      ? Number(departure < 1)
+      : 1 - departure;
     return amountWhenClosed + (1 - amountWhenClosed) * listOpenness;
   });
 
