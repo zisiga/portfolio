@@ -489,7 +489,8 @@ video {
      column 4, so the pile never reaches over the images. */
   box-shadow: 0 0 0 100vmax var(--background);
   clip-path: inset(0 0 -1px -100vmax);
-  text-wrap: balance;       /* even line lengths */
+  max-width: 18em;          /* same width as the description */
+  text-wrap: pretty;        /* fill the width, no lone last words */
 }
 
 .project-title span {
