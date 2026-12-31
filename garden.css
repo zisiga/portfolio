@@ -1,0 +1,59 @@
+/* The garden on the 404 page. The flowers are drawn in garden.js. */
+
+.garden-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.garden-message {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding-top: clamp(2rem, 8vh, 6rem);
+  font-size: var(--font-size-large);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.garden-message a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+
+.garden {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.garden pre {
+  width: max-content;
+  margin: 0 auto;
+  font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: clamp(0.875rem, 1.5vw, 1.5rem);
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1.2;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Two layers of text in the same spot: far flowers are dimmer */
+.garden-back {
+  position: absolute;
+  right: 0;
+  left: 0;
+  opacity: 0.42;
+}
+
+.garden-front {
+  position: relative;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+
+  oh, you found the garden from the top of index.html.
+  it grows here now, drawn in garden.js.
+
+    - click or tap anywhere to plant a flower.
+    - stay a while and a snail will cross the page.
+
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>No page here, Zisiga Mukulu</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+
+  <!-- These paths start with a slash because this page can appear at any address -->
+  <link rel="icon" href="/images/zisiga-favicon.png?v=2" type="image/png" sizes="512x512">
+  <link rel="icon" href="/images/zisiga-favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/garden.css">
+  <script src="/garden.js" defer></script>
+</head>
+<body class="page garden-page">
+
+  <header class="top-bar">
+    <nav>
+      <a href="/">Zisiga Mukulu</a>
+    </nav>
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="mailto:zisiga0@gmail.com">Email</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <h1 class="garden-message">oh, there’s no page here.<br>just a garden. <a href="/">go home</a></h1>
+  </main>
+
+  <!-- Decoration only, so screen readers skip it -->
+  <div class="garden" aria-hidden="true">
+    <pre class="garden-back"></pre>
+    <pre class="garden-front"></pre>
+  </div>
+
+</body>
+</html>
