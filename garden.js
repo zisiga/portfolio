@@ -1,5 +1,9 @@
 // A garden made of text for the 404 page. Everything is drawn onto a grid of
 // characters, a few times a second. Click or tap to plant a flower.
+//
+// The garden follows the visitor's own clock: the sun crosses during the day,
+// flowers close at dusk, and fireflies come out at night. To see another time,
+// add an hour to the address, like /garden?hour=21
 
 // Change these to adjust the garden
 const FRAMES_PER_SECOND = 12;
@@ -7,6 +11,8 @@ const GROWING_TIME = 2.6;      // seconds for one flower to grow
 const PLANTING_SPREAD = 2.2;   // seconds between the first flower sprouting and the last
 const SNAIL_TIME = 60;         // seconds for the snail to cross the page
 const BUG_EVERY = 16;          // seconds between visits from the bug
+const SUNRISE = 6;             // hours, on a 24-hour clock
+const SUNSET = 19;
 const MOST_ROWS = 25;          // height of the garden, in lines of text
 const MOST_PLANTED = 40;       // after this many, the oldest planted flower goes
 
@@ -24,6 +30,38 @@ const FLOWERS = {
   tuft:      { stem: 1, head: ["{*}"] },
 };
 
+// How they look asleep. Dandelions stay up all night.
+const CLOSED = { stem: 1, head: [" ^", "(|)"] };
+const CLOSED_FLOWERS = {
+  daisy: CLOSED,
+  puff: CLOSED,
+  star: CLOSED,
+  rose: CLOSED,
+  tulip: { stem: 1, head: [" ,", "(|)"] },
+  smile: { stem: 2, head: ["\\ | /", "=(-)=", "/ | \\"] },
+  small: { stem: 0, head: ["()"] },
+  tuft:  { stem: 0, head: ["{}"] },
+  big:   { stem: 2, head: [" .^.", "( | )", " \\|/"] },
+};
+
+const SUN = [
+  "   \\  |  /",
+  " `.  .-.  .'",
+  " -- (   ) --",
+  " .'  `-'  `.",
+  "   /  |  \\",
+];
+const MOON = [
+  "  _.._",
+  ".' .-'`",
+  "/  /",
+  "|  |",
+  "\\  \\",
+  "'._'-._",
+];
+const SMALL_SUN = ["\\ | /", "- O -", "/ | \\"];
+const SMALL_MOON = [" .-", "(", " `-"];
+
 // [flower, column, stem height]. The pattern repeats on very wide screens.
 const FRONT_ROW = [
   ["daisy", 4, 5], ["tulip", 11, 3], ["big", 18, 8], ["small", 25, 3],
@@ -40,6 +78,7 @@ const PATTERN_WIDTH = 109;
 const WINGS = ["}|{", ">8<"];
 const BUG = ". . ' . . (|||)8<";
 const SNAIL = "_@_/";
+const SLEEPING_SNAIL = "_@_";
 
 const garden = document.querySelector(".garden");
 const backLayer = document.querySelector(".garden-back");
@@ -55,7 +94,13 @@ let flowers = [];
 let plantedFlowers = [];
 let butterflies = [];
 let petals = [];
-let time = 0;
+let stars = [];
+let fireflies = [];
+let snailColumn = null;
+let time = 0;                 // seconds since the garden started
+
+const hourInAddress = new URLSearchParams(window.location.search).get("hour");
+let chosenHour = hourInAddress === null || hourInAddress === "" ? null : Number(hourInAddress);
 
 // Always gives the same "random" number (0 to 1) for the same input
 function scatter(number) {
@@ -65,6 +110,32 @@ function scatter(number) {
 
 function randomBetween(low, high) {
   return low + Math.random() * (high - low);
+}
+
+
+/* ===== Time of day ===== */
+
+// 0 to 24, where 13.5 is half past one in the afternoon
+function getHour() {
+  if (Number.isFinite(chosenHour)) return ((chosenHour % 24) + 24) % 24;
+  const now = new Date();
+  return now.getHours() + now.getMinutes() / 60;
+}
+
+// 0 in the day, 1 at night, and in between around sunrise and sunset
+function getDarkness() {
+  const hour = getHour();
+  const gettingLight = (hour - (SUNRISE - 1)) / 2.5;
+  const gettingDark = (hour - (SUNSET - 1.5)) / 2.5;
+  const light = Math.min(1, Math.max(0, gettingLight)) - Math.min(1, Math.max(0, gettingDark));
+  return 1 - light;
+}
+
+// Flowers close one by one as it gets dark, and open one by one in the morning
+function getShape(flower) {
+  const bedtime = 0.3 + scatter(flower.column + 70) * 0.5;
+  const isAsleep = getDarkness() > bedtime;
+  return (isAsleep && CLOSED_FLOWERS[flower.kind]) || FLOWERS[flower.kind];
 }
 
 
@@ -123,6 +194,7 @@ function setUp() {
       y: randomBetween(0, ground * 0.5),
       speed: randomBetween(5, 8),
       wingOffset: index,
+      bedtime: 0.25 + scatter(index + 30) * 0.4,
       waitsUntil: 2.5 + index * 0.35,
       restsUntil: 0,
       flower: null,
@@ -136,6 +208,23 @@ function setUp() {
     speed: 0.5 + scatter(index + 120) * 0.7,
     character: "*'.,"[index % 4],
   }));
+
+  stars = Array.from({ length: Math.round(columns * 0.4) }, (_, index) => ({
+    x: Math.floor(scatter(index + 200) * columns),
+    y: Math.floor(scatter(index + 340) * ground * 0.5),
+    character: ".'*+."[index % 5],
+    comesOutAt: 0.4 + scatter(index + 480) * 0.55,
+    layer: index % 4 === 0 ? "front" : "back",
+  }));
+
+  fireflies = Array.from({ length: Math.max(4, Math.round(columns / 8)) }, (_, index) => ({
+    x: scatter(index + 620) * columns,
+    y: ground * (0.4 + scatter(index + 760) * 0.45),
+    phase: scatter(index + 900) * 20,
+    comesOutAt: 0.45 + scatter(index + 1040) * 0.5,
+  }));
+
+  snailColumn = null;
 
   // Without motion, everything is already in bloom and the butterflies are out
   if (lessMotion.matches) {
@@ -163,6 +252,7 @@ function drawCharacter(character, x, y, layer = "front") {
   if (x < 0 || x >= columns || y < 0 || y >= rows) return;
   if (layer === "back") {
     backGrid[y][x] = character;
+    frontGrid[y][x] = " ";  // far flowers still hide the sun and moon
   } else {
     frontGrid[y][x] = character;
     backGrid[y][x] = " ";   // things in front hide what's behind them
@@ -196,7 +286,7 @@ function getLean(flower) {
 }
 
 function drawFlower(flower) {
-  const { kind, column, height, layer } = flower;
+  const { column, height, layer } = flower;
   const growth = getGrowth(flower);
   if (growth === 0) return;
 
@@ -226,7 +316,7 @@ function drawFlower(flower) {
     drawCharacter(isOnRight ? "/" : "\\", column + (isOnRight ? 1 : -1), ground - 4, layer);
   }
 
-  const { stem, head } = FLOWERS[kind];
+  const { stem, head } = getShape(flower);
   const topOfStem = ground - stemHeight - 1;
 
   if (growth < 0.7) {
@@ -260,10 +350,44 @@ function drawGround() {
 }
 
 
+/* ===== Sky ===== */
+
+// The sun and moon rise on the left, arc over the garden and set on the right,
+// sinking behind the flowers. "progress" is 0 at rising and 1 at setting.
+function drawInSky(picture, progress) {
+  const width = Math.max(...picture.map((line) => line.length));
+  const horizon = ground - 2;
+  const x = Math.round(progress * (columns - width));
+  const y = Math.round(horizon * (1 - Math.sin(Math.PI * progress) ** 0.7));
+  picture.forEach((line, index) => {
+    if (y + index < ground) drawText(line, x, y + index);
+  });
+}
+
+function drawSky() {
+  const hour = getHour();
+  const darkness = getDarkness();
+  const isShort = rows < 16 || columns < 60;
+
+  stars.forEach((star, index) => {
+    const isTwinkling = !lessMotion.matches && Math.sin(time * 0.8 + index * 2.4) > 0.93;
+    if (darkness < star.comesOutAt || isTwinkling) return;
+    drawCharacter(star.character, star.x, star.y, star.layer);
+  });
+
+  if (hour >= SUNRISE && hour < SUNSET) {
+    drawInSky(isShort ? SMALL_SUN : SUN, (hour - SUNRISE) / (SUNSET - SUNRISE));
+  } else {
+    const nightLength = 24 - SUNSET + SUNRISE;
+    drawInSky(isShort ? SMALL_MOON : MOON, ((hour - SUNSET + 24) % 24) / nightLength);
+  }
+}
+
+
 /* ===== Creatures ===== */
 
 function getLandingSpot(flower) {
-  const headHeight = FLOWERS[flower.kind].head.length;
+  const headHeight = getShape(flower).head.length;
   return {
     x: flower.column + getLean(flower),
     y: ground - flower.height - headHeight - 1,
@@ -271,6 +395,13 @@ function getLandingSpot(flower) {
 }
 
 function chooseNextStop(butterfly) {
+  // At night butterflies leave by the nearest side
+  if (getDarkness() > butterfly.bedtime) {
+    butterfly.flower = null;
+    butterfly.target = { x: butterfly.x < columns / 2 ? -6 : columns + 6, y: butterfly.y };
+    return;
+  }
+
   const taken = butterflies.map((other) => other.flower);
   const openFlowers = [...flowers, ...plantedFlowers].filter(
     (flower) => flower.layer === "front" && getGrowth(flower) === 1 &&
@@ -291,6 +422,19 @@ function chooseNextStop(butterfly) {
 
 function moveButterfly(butterfly, seconds) {
   if (time < butterfly.waitsUntil) return;
+
+  const isAway = butterfly.x < -3 || butterfly.x > columns + 3;
+  const isBedtime = getDarkness() > butterfly.bedtime;
+  if (isBedtime && isAway) {
+    butterfly.target = null;
+    butterfly.restsUntil = 0;
+    return;
+  }
+  const isHeadingOff = butterfly.target && (butterfly.target.x < 0 || butterfly.target.x > columns);
+  if (isBedtime !== Boolean(isHeadingOff)) {
+    butterfly.target = null;
+    butterfly.restsUntil = 0;
+  }
 
   if (time < butterfly.restsUntil) {
     const spot = getLandingSpot(butterfly.flower);
@@ -326,6 +470,8 @@ function moveButterfly(butterfly, seconds) {
 }
 
 function drawButterfly(butterfly) {
+  if (lessMotion.matches && getDarkness() > butterfly.bedtime) return;
+
   const isResting = time < butterfly.restsUntil;
   const flapsPerSecond = isResting ? 0.8 : 5;
   const wings = lessMotion.matches
@@ -340,7 +486,7 @@ function drawButterfly(butterfly) {
 }
 
 function drawPetals(seconds) {
-  petals.forEach((petal) => {
+  petals.forEach((petal, index) => {
     petal.y += petal.speed * seconds;
     petal.x += (0.8 + Math.sin(time + petal.speed * 9)) * seconds;
 
@@ -348,7 +494,7 @@ function drawPetals(seconds) {
       petal.y = 0;
       petal.x = randomBetween(0, columns);
     }
-    const isOut = time > 3.5;
+    const isOut = time > 3.5 && getDarkness() < 0.3 + scatter(index) * 0.5;
     const x = Math.round(petal.x);
     const y = Math.floor(petal.y);
     const isFree = frontGrid[y]?.[x] === " ";
@@ -360,6 +506,7 @@ function drawBug() {
   const flightTime = 9;
   const intoFlight = (time - 5) % BUG_EVERY;
   if (time < 5 || intoFlight > flightTime || lessMotion.matches) return;
+  if (getDarkness() > 0.5) return;
 
   const distance = columns + BUG.length * 2;
   const x = Math.round((intoFlight / flightTime) * distance) - BUG.length;
@@ -367,12 +514,45 @@ function drawBug() {
   drawText(BUG, x, y);
 }
 
-function drawSnail() {
-  const distance = columns + SNAIL.length;
-  const progress = lessMotion.matches ? 0.68 : ((time - 4) / SNAIL_TIME) % 1;
-  if (progress < 0) return;
-  const x = Math.round(progress * distance) - SNAIL.length;
-  drawText(SNAIL, x, ground - 1);
+// The snail walks by day and sleeps where it is at night
+function drawSnail(seconds) {
+  const isAsleep = getDarkness() > 0.75;
+  const isOffPage = snailColumn === null || snailColumn < 0;
+
+  if (snailColumn === null) snailColumn = lessMotion.matches ? columns * 0.68 : -SNAIL.length;
+  if (isAsleep && isOffPage) snailColumn = Math.floor(columns * 0.68);
+
+  if (isAsleep) {
+    const x = Math.floor(snailColumn);
+    drawText(SLEEPING_SNAIL, x, ground - 1);
+    const howManyZs = lessMotion.matches ? 3 : Math.floor(time * 0.9) % 4;
+    ["z", "z", "Z"].slice(0, howManyZs).forEach((letter, index) => {
+      drawCharacter(letter, x + 3 + index, ground - 2 - index);
+    });
+    return;
+  }
+
+  snailColumn += (columns / SNAIL_TIME) * seconds;
+  if (snailColumn > columns) snailColumn = -SNAIL.length;
+  drawText(SNAIL, Math.floor(snailColumn), ground - 1);
+}
+
+function drawFireflies() {
+  const darkness = getDarkness();
+
+  fireflies.forEach((firefly) => {
+    if (darkness < firefly.comesOutAt) return;
+
+    // Each one drifts in a slow loop and glows on and off
+    const drift = lessMotion.matches ? 0 : time;
+    const x = Math.round(firefly.x + Math.sin(drift * 0.35 + firefly.phase) * 5);
+    const y = Math.round(firefly.y + Math.sin(drift * 0.5 + firefly.phase * 2) * 2);
+    const glow = Math.sin(drift * 1.6 + firefly.phase * 3);
+
+    if (glow > 0.6) drawText("(*)", x - 1, y);
+    else if (glow > 0) drawCharacter("*", x, y);
+    else if (glow > -0.35) drawCharacter(".", x, y);
+  });
 }
 
 
@@ -380,11 +560,14 @@ function drawSnail() {
 
 function drawGarden(seconds) {
   clearGrids();
+  drawSky();
+  flowers.filter((flower) => flower.layer === "back").forEach(drawFlower);
   drawGround();
-  flowers.forEach(drawFlower);
+  flowers.filter((flower) => flower.layer === "front").forEach(drawFlower);
   plantedFlowers.forEach(drawFlower);
   drawPetals(seconds);
-  drawSnail();
+  drawFireflies();
+  drawSnail(seconds);
   drawBug();
   butterflies.forEach((butterfly) => {
     if (!lessMotion.matches) moveButterfly(butterfly, seconds);
